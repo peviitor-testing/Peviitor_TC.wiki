@@ -1,27 +1,29 @@
 ## **1. Introduction**
 
-****1.1 Purpose****
+_****1.1 Purpose****_
 This document describes the functional and non-functional requirements for the peviitor.ro platform, a job search engine for jobs in Romania.
 
-**1.2 General Description**
+_**1.2 General Description**_
 The platform aggregates job listings from multiple sources (company websites, ANOFM, etc.) and makes them available to users in a single place.
 
 **Main purpose:**
 - simplifying the job search process
 - centralizing job offers
-2. General System Description
-2.1 System Type
+
+**2. General System Description**
+
+_**2.1 System Type**_
 
 Web application (frontend + backend + search engine)
 
-2.2 Architecture
+_**2.2 Architecture**_
 
 Frontend: ReactJS
 Backend API: PHP
 Search engine: Apache SOLR
 Data ingestion: automated web scrapers
 
-2.3 Target Users
+_2.3 Target Users_
 
 Students
 
@@ -31,8 +33,9 @@ Job seekers
 
 Companies / HR departments
 
-3. Functional Requirements
-3.1 Job Search
+**3. Functional Requirements**
+
+_**____3.1 Job Search____**_
 
 The user can search for jobs by:
 
@@ -44,7 +47,7 @@ company
 
 The system returns relevant results in real time.
 
-3.2 Result Filtering
+_**_3.2 Result Filtering_**_
 
 Filtering options include:
 
@@ -54,7 +57,7 @@ job type (remote, full-time, etc.)
 
 company
 
-3.3 Job View
+_**3.3 Job View**_
 
 Displays:
 
@@ -66,7 +69,7 @@ location
 
 link to apply
 
-3.4 Automatic Aggregation
+_**3.4 Automatic Aggregation**_
 
 The system:
 
@@ -74,7 +77,7 @@ retrieves jobs from external sources (scraping/API)
 
 updates data daily
 
-3.5 Company API Integration
+_**3.5 Company API Integration**_
 
 Companies can:
 
@@ -82,7 +85,7 @@ add jobs via API
 
 modify / delete jobs
 
-3.6 No User Authentication
+_**3.6 No User Authentication**_
 
 There are no:
 
@@ -92,54 +95,56 @@ login/register functionality
 
 ➡️ the platform does not collect personal data
 
-4. Non-Functional Requirements
-4.1 Performance
+**4. Non-Functional Requirements**
+
+_**4.1 Performance**_
 
 Fast search response (<2 seconds)
 
 Scalability for thousands of jobs
 
-4.2 Availability
+_**4.2 Availability**_
 
 System available 24/7
 
 Automatic daily updates
 
-4.3 Security
+_**4.3 Security**_
 
 No personal data → reduced GDPR risk
 
 API secured with token authentication
 
-4.4 Scalability
+_**4.4 Scalability**_
 
 Easy addition of new sources (scrapers)
 
 Support for hundreds of companies
 
-4.5 Usability
+_**4.5 Usability**_
 
 Simple and intuitive UI
 
 No account required → instant access
 
-5. Technical Requirements
-5.1 Backend
+**5. Technical Requirements**
+
+_**5.1 Backend**_
 
 Language: PHP
 REST API
 Integration with SOLR
 
-5.2 Frontend
+_**5.2 Frontend**_
 
 ReactJS
 API consumption
 
-5.3 Data Layer
+_**5.3 Data Layer**_
 
 Apache SOLR (indexing and search)
 
-6. Main Use Cases
+**6. Main Use Cases**
 
 UC1 – Job Search
 Actor: User
@@ -162,7 +167,7 @@ sends a job through the API
 
 job appears in the system
 
-7. Limitations
+**7. Limitations**
 
 Dependency on:
 
@@ -170,14 +175,11 @@ the structure of external websites (scrapers)
 
 Possible errors if the source websites change.
 
-8. Future Improvements
+**8. Future Improvements**
 
 AI for automatic aggregation (planned)
-
-Personalized recommendations
-
 Job notifications
 
-9. Conclusion
+**9. Conclusion**
 
 peviitor.ro is an open-source job search engine designed to centralize and simplify access to employment opportunities in Romania, using modern technologies and automation.
