@@ -23,7 +23,7 @@ Backend API: PHP
 Search engine: Apache SOLR
 Data ingestion: automated web scrapers
 
-_2.3 Target Users_
+_**_2.3 Target Users_**_
 
 Students
 
