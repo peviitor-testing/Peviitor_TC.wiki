@@ -12,12 +12,17 @@ This document presents the testing strategy for the PeViitor search engine. The 
 2. Objectives
 
 - Verify that the home page functions correctly under different scenarios.
-- Ensure that job listings are displayed accurately and updated correctly
+- Ensure that job listings are displayed accurately and updated correctly.
+- Ensure that the search engine returns relevant results based on user queries
+- Validate that filters refine search results correctly.
+- Ensure that clicking on a job listing correctly redirects the user to the original job posting page.
+- Ensure that the application handles errors properly and provides clear messages when: no search results are found, invalid input is entered, external job links are unavailable.
+- Verify that the platform remains stable and responsive during continuous user interaction, including: multiple searches, filter changes, navigation between pages.
 - Ensure the page loads within acceptable time limits.
-- Validate that filters refine search results correctly
 - Validate the security of the home page.
 - Confirm that the home page is user-friendly and accessible.
 - Ensure compatibility across different browsers and devices.
+
 
 3. Test Approach
 
