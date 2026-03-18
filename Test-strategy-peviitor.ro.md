@@ -8,12 +8,14 @@ Date: 20.06.2024
 
 1. Introduction
 
-This document presents the testing strategy for the PeViitor search engine. The purpose of this strategy is to ensure the functionality, performance, security, usability, and compatibility of the search-engine meet the required standards and provide an optimal user experience.
+This document presents the testing strategy for the PeViitor search engine. The purpose of this strategy is to ensure the functionality, performance, security, usability, and compatibility of the search-engine meet the required standards and provide an optimal user experience. It also ensures that the platform functions correctly and provides reliable access to job opportunities collected from multiple companies and sources.
 
 2. Objectives
 
 - Verify that the home page functions correctly under different scenarios.
+- Ensure that job listings are displayed accurately and updated correctly
 - Ensure the page loads within acceptable time limits.
+- Validate that filters refine search results correctly
 - Validate the security of the home page.
 - Confirm that the home page is user-friendly and accessible.
 - Ensure compatibility across different browsers and devices.
