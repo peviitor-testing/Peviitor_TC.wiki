@@ -17,6 +17,7 @@ This document presents the testing strategy for the PeViitor search engine. The 
 - Validate that filters refine search results correctly.
 - Ensure that clicking on a job listing correctly redirects the user to the original job posting page.
 - Ensure that the application handles errors properly and provides clear messages when: no search results are found, invalid input is entered, external job links are unavailable.
+- Ensure that the platform correctly integrates with external links (LinkedIn, GitHub, Discord etc.).
 - Verify that the platform remains stable and responsive during continuous user interaction, including: multiple searches, filter changes, navigation between pages.
 - Ensure the page loads within acceptable time limits.
 - Validate the security of the home page.
