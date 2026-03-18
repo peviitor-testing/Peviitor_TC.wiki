@@ -29,7 +29,7 @@ This document presents the testing strategy for the PeViitor search engine. The 
 
 3.1 Functional Testing
 
-- Search Functionality: Verify that the search bar accepts input and returns relevant job listings.
+- Search Functionality: Verify that the search bar accepts input and returns relevant job listings. Validate that empty searches return appropriate results.
 - Navigation: Ensure that all links (e.g., LinkedIn, Instagram, Discord, GitHub, Meet Jit Si, DevTool, Api Pe Viitor, Asociația Oportunități și Cariere) are functional and direct users to the correct pages.
 - Filters: Validate that job filters (e.g., location, job type, company name) work correctly and refine the search results as expected.
 - Job Listings: Check that job listings display correctly with all relevant information (job title, company name, location, etc.).
