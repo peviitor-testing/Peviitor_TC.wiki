@@ -16,7 +16,7 @@ Descrie pe scurt:
 
 This document describes the testing strategy used to validate the functionality, performance, security and usability of the application.
 
-## ## Objectives
+##  Objectives
 
 Definește ce vrei să verifici prin testare.
 
@@ -36,7 +36,7 @@ Definește ce vrei să verifici prin testare.
 
 Explică ce este inclus și ce nu este testat.
 
-### # ### **In Scope**
+ **In Scope**
 
 **ce testăm:**
 
