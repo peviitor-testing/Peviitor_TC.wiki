@@ -5,118 +5,195 @@ Prepared By: Dragoi Diana, Ivascu Teodor, Talmacel Ana-Maria, Ut Carmen
 Date: 19.03.2026
 
 
+■ Test Strategy – Job Search Platform
 1. Introduction
+This document outlines the testing strategy for a Job Search Platform that allows users to search for jobs using a search input and apply filters such as city, company, and work mode
+(remote/on-site/hybrid).
+This strategy defines the testing scope, approach, environments, and deliverables required to ensure the platform meets quality standards before release.
+2. Scope
+In Scope:
+- Job search functionality
+- Job listing results
+- Filters (city, company, work mode)
+- API endpoints for job search
+- UI (layout, buttons, links, job card display) and responsive behavior
+- Testing  types:
+- Functional Testing
+- Performance and usability
+- Security Testing
+- Compatibility Testing
+- API testing 
+- UI automation testing
 
-This document presents the testing strategy for the PeViitor search engine. The purpose of this strategy is to ensure the functionality, performance, security, usability, and compatibility of the search-engine meet the required standards and provide an optimal user experience. It also ensures that the platform functions correctly and provides reliable access to job opportunities collected from multiple companies and sources.
+Out of Scope:
+- Admin functionalities (if not part of feature)
+- External integrations (unless specified)
+-  Third-Party Services
+- Localization Testing
+- Content Verification
+- Payment systems
 
-2. Objectives
-
+3. Objectives
 - Verify that the home page functions correctly under different scenarios.
-- Ensure that job listings are displayed accurately and updated correctly.
-- Ensure that the search engine returns relevant results based on user queries
-- Validate that filters refine search results correctly.
+- Ensure accurate and relevant search results
 - Ensure that clicking on a job listing correctly redirects the user to the original job posting page.
+- Validate filtering logic and combinations
 - Ensure that the application handles errors properly and provides clear messages when: no search results are found, invalid input is entered, external job links are unavailable.
 - Ensure that the platform correctly integrates with external links (LinkedIn, GitHub, Discord etc.).
-- Verify that the platform remains stable and responsive during continuous user interaction, including: multiple searches, filter changes, navigation between pages.
-- Ensure the page loads within acceptable time limits.
-- Validate the security of the home page.
-- Confirm that the home page is user-friendly and accessible.
-- Ensure compatibility across different browsers and devices.
+- Verify system performance (response time < 2 seconds)
+- Ensure security of user inputs and API endpoints
+- Validate UI against design specifications
+- Ensure compatibility across browsers and devices
 
+4. Test Approach
+4.1 Functional Testing
+- Search input: valid/invalid, empty, special characters
+- Filters: individual  (company, city and work mode) and combined
+- Interaction: search + filters
+- Negative scenarios: no results, invalid combinations
+- Verify that expired or invalid jobs are not displayed or are clearly remarked according to requirements.
+- Other links functionality 
+- Validate that interactive elements (search, filters, buttons, menus) remain usable on 
+touch devices.
 
-3. Test Approach
+4.2 API Testing (Postman/Swagger)
+- Validate search endpoint (/jobs?q=&city;=&company;=&mode;=)
+- Verify status codes (200, 400, 500)
+- Validate response structure (JSON schema)
+- Edge cases: missing parameters, invalid inputs
+- Verify correct error messages for invalid requests
 
-3.1 Functional Testing
+4.3 Automation Testing (Playwright + JS)
+- Automate critical flows: job search, applying filters, validating results
+- Regression testing
+- Cross-browser/devices execution
+- Benefits: faster execution, repeatable tests, early detection of regressions
 
-- Search Functionality: Verify that the search bar accepts input and returns relevant job listings. Validate that empty searches return appropriate results.
-- Navigation: Ensure that all links (e.g., LinkedIn, Instagram, Discord, GitHub, Meet Jit Si, DevTool, Api Pe Viitor, Asociația Oportunități și Cariere) are functional and direct users to the correct pages.
-- Filters: Validate that job filters (e.g., location, job type, company name) work correctly and refine the search results as expected.
-- Job Listings: Check that job listings display correctly with all relevant information (job title, company name, location, etc.).
-- Responsive Design: Ensure the home page is responsive and renders correctly on different screen sizes (desktop, tablet, mobile).
+4.4 Performance Testing (< 2 sec)
+- Search requests
+- Filter combinations
+- API response times
+- Load testing (multiple users)
+- Stress testing (high traffic scenarios)
 
-3.2 Performance Testing
+4.5 Security Testing
+- Cross-Site Scripting (XSS)
+- Input validation
+- API endpoint security
 
-- Load Time: Measure the page load time under normal and peak traffic conditions.
-- Stress Testing: Test the home page performance under high traffic volumes to ensure it can handle large numbers of users.
+4.6 Usability Testing
+- Ease of use for search and filters
+- Clarity of UI elements
+- User feedback: loading indicators, “no results” messages
+- Overall user experience
 
+4.7 Compatibility Testing
+Browsers:
+- Google Chrome (latest 2 versions)
+- Mozilla Firefox (latest 2 versions)
+- Microsoft Edge (latest 2 versions)
+- Safari (latest 2 versions, where applicable)
+Devices & Resolutions:
+- Desktop: 1920 × 1080 (large), 1366 × 768 (medium)
+- Mobile: 360 × 640 (small), 375 × 667 (medium), 414 × 896 (large)
+- Tablet : small (768 × 1024) , medium (880x1120) , large (1024x1366)
+Approach:
+- Validate responsive layout
+- Check search input, filters, and buttons
+- Ensure no overlapping or broken UI elements
+- Verify scrolling behavior
+Tools:
+- Browser DevTools (device emulation)
+- Cross-browser testing tools (e.g., BrowserStack)
 
+4.8 UI / GUI Testing (Figma)
+- Validate UI against designs from Figma
+- Layout, alignment, colors, fonts, spacing
+- Responsive behavior
+- Verify correct rendering and interaction on both portrait and landscape orientations 
+where applicable.
+- UI states (hover, focus, active)
 
-3.3 Security Testing
+4.9 Accessibility testing 
+- Keyboard navigation
+- Focus indicators on interactive elements
+- Confirm that the interface is user-friendly, intuitive, and accessible for different user groups, 
+including users with disabilities.
 
-- Input Validation: Check for SQL injection, XSS (Cross-Site Scripting), and other common vulnerabilities.
-- Secure Connections: Ensure the home page uses HTTPS and encrypts data during transmission.
+5. Test Environment
+- QA / Staging environment
+- Supported browsers and devices
+- Test data setup (mock or real data)
 
-3.4 Usability Testing
+6. Test levels 
+- Unit Testing – performed by developers to validate individual components
+- Integration Testing – validation of interaction between UI, API, and database(solr)
+- System Testing – full end-to-end testing of the job search functionality
 
-- User Experience: Evaluate the overall user experience, including ease of navigation and clarity of information.
-- Accessibility: Ensure the home page meets accessibility standards (e.g., WCAG) for users with disabilities.
-- Feedback Mechanism: Verify that users can easily find and use the feedback/contact form.
+7. Test Data (Final)
+Valid data:
+- existing job titles (e.g., “QA”, “Java Developer”)
+- valid cities (e.g., Cluj, Bucure■ti)
+- valid companies
+- valid work modes (remote, hybrid, on-site)
+Invalid data:
+- non-existing cities
+- random strings (e.g., “xyz123”)
+- invalid work modes
+- special characters
+Edge cases:
+- very long input (>500 characters)
+- empty search
+- special characters and numbers
+- case sensitivity (QA vs qa)
+- non-existing keywords, cities, or companies
+- invalid work modes
+- all filters + search combinations
+- zero results scenarios
+- UI/UX edge cases (overlapping input, rapid typing)
+No-result scenarios:
+- valid input but no matching jobs
+Additional notes:
+- Include scenarios where users enter filter values directly in search input (e.g., “Cluj remote QA”)
 
-3.5 Compatibility Testing
+8. Entry & Exit Criteria
+Entry Criteria:
+- Requirements defined
+- Test environment ready
+- API endpoints available
 
-- Browsers: Test the home page on different browsers (Chrome, Firefox, Safari, Edge).
-- Devices: Test the home page on various devices (Windows, Mac, iOS, Android).
+Exit Criteria:
+- All critical test cases executed
+- No high-severity defects open
+- Performance criteria met (< 2 seconds)
+- Automation tests successfully executed
 
-4. Test Environment
+9. Risks & Mitigation
+Unavailability or poor quality of test data -->  Define data requirements early, automate data generation where possible, and maintain reusable anonymized datasets.
+Changes to requirements during test execution --> Establish a clear change management process, impact analysis on existing test cases, and maintain prioritized regression suites.
+Risk: Delays in test environment setup --> Plan and start environment setup early, and have backup environments ready.
+UI inconsistencies -->  Figma comparison
+Limited time for non-functional testing (performance, security, usability) -->  Plan non-functional tests in parallel with functional testing and prioritize critical  scenarios and entry points.
+Slow API response --> Performance testing
+Incorrect data --> API validation
+Browser/device issues -->Cross-browser/device testing
 
-- Browsers: Latest and previous two versions of Chrome, Firefox, Safari, and Edge.
-- Devices: A mix of desktop, tablet, and mobile devices. (
-- Network Conditions: Testing under different network conditions (Wi-Fi, 3G, 4G, 5G).
+10. Deliverables
+- Test Plan
+- Test cases
+- API collections (Postman)
+- Automation scripts and results (Playwright)
+- Bug report
 
-5. Test Data
-
-- Job Listings: Use a mix of real and fake data to test various scenarios.
-
-6. Test Deliverables
-
-- Test Plan: Detailed test plan outlining test scenarios and cases.
-- Test Cases: Documented test cases for each type of testing.
-- Test Reports: Regular test reports summarizing test results and identified issues.
-- Bug Reports: Detailed bug reports with steps to reproduce, severity, and screenshots.
-
-7. Entry and Exit Criteria
-
-7.1 Entry Criteria:
-
-- Requirements and design documents are approved.
-- Test environment is set up and configured.
-- Test data is prepared and available.
-
-
-7.2 Exit Criteria:
-
-- All planned tests are executed.
-- All critical and high-severity bugs are resolved.
-- Test summary report is reviewed and approved by stakeholders.
-
-	8. In-Scope and Out-of-Scope
-
-8.1 In-Scope Situations
-
--  Functional Testing
-- Performance Testing
-- Security Testing
-- Usability Testing
-- Compatibility Testing
-
-8.2 Out-of-Scope Situations
-
-- Backend System Testing
-- Non-Web Interfaces  
-- Third-Party Services
-- Internal Administrative Functions
-- Content Verification
-- Localization Testing  
-- Load Testing on Real Production Environment
-
-9. Risks and Mitigations
-
-- Risk: Delays in test environment setup.
-- Mitigation: Plan and start environment setup early, and have backup environments ready.
-- Risk: Unavailability of test data.
-- Mitigation: Prepare test data well in advance and ensure it is comprehensive.
-
-10. Conclusion
-
-This test strategy aims to ensure that the job search engine meets all functional, performance, security, usability, and compatibility requirements. By following this strategy, we aim to deliver a reliable and user-friendly home page that provides an optimal experience for users.
+11. Defect Management
+All discovered issues will be documented and tracked in a defect management system.
+Each bug report will include:
+- Title
+- Steps to reproduce
+- Expected result
+- Actual result
+- Severity and priority
+- Screenshots or video evidence
+12. Conclusion : 
+This test strategy provides a structured and professional framework for validating the PeViitor job search engine home page and associated user journeys and aims to ensure that the job search engine meets all functional, performance, security, usability, and compatibility requirements. 
+By following this strategy, we aim to deliver a reliable and user-friendly home page that provides an optimal experience for users.
