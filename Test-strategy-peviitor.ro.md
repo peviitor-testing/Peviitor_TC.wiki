@@ -1,8 +1,8 @@
 Test Strategy for PeViitor Search Engine
 
 Project Name: Job Search Engine  
-Prepared By:  
-Date: 19.05.2026
+Prepared By: Dragoi Diana, Ivascu Teodor, Talmacel Ana-Maria, Ut Carmen  
+Date: 19.03.2026
 
 
 1. Introduction
