@@ -5,11 +5,11 @@ Prepared By: Dragoi Diana, Ivascu Teodor, Talmacel Ana-Maria, Ut Carmen
 Date: 19.03.2026
 
 
-1. Introduction
+## 1. Introduction
 This document outlines the testing strategy for a Job Search Platform that allows users to search for jobs using a search input and apply filters such as city, company, and work mode
 (remote/on-site/hybrid).
 This strategy defines the testing scope, approach, environments, and deliverables required to ensure the platform meets quality standards before release.
-2. Scope
+## 2. Scope
 In Scope:
 - Job search functionality
 - Job listing results
@@ -32,7 +32,7 @@ Out of Scope:
 - Content Verification
 - Payment systems
 
-3. Objectives
+## 3. Objectives
 - Verify that the home page functions correctly under different scenarios.
 - Ensure accurate and relevant search results
 - Ensure that clicking on a job listing correctly redirects the user to the original job posting page.
@@ -44,7 +44,7 @@ Out of Scope:
 - Validate UI against design specifications
 - Ensure compatibility across browsers and devices
 
-4. Test Approach
+## 4. Test Approach
 4.1 Functional Testing
 - Search input: valid/invalid, empty, special characters
 - Filters: individual  (company, city and work mode) and combined
@@ -119,17 +119,17 @@ where applicable.
 - Confirm that the interface is user-friendly, intuitive, and accessible for different user groups, 
 including users with disabilities.
 
-5. Test Environment
+## 5. Test Environment
 - QA / Staging environment
 - Supported browsers and devices
 - Test data setup (mock or real data)
 
-6. Test levels 
+## 6. Test levels 
 - Unit Testing – performed by developers to validate individual components
 - Integration Testing – validation of interaction between UI, API, and database(solr)
 - System Testing – full end-to-end testing of the job search functionality
 
-7. Test Data (Final)
+## 7. Test Data (Final)
 Valid data:
 - existing job titles (e.g., “QA”, “Java Developer”)
 - valid cities (e.g., Cluj, Bucure■ti)
@@ -155,7 +155,7 @@ No-result scenarios:
 Additional notes:
 - Include scenarios where users enter filter values directly in search input (e.g., “Cluj remote QA”)
 
-8. Entry & Exit Criteria
+## 8. Entry & Exit Criteria
 Entry Criteria:
 - Requirements defined
 - Test environment ready
@@ -167,7 +167,7 @@ Exit Criteria:
 - Performance criteria met (< 2 seconds)
 - Automation tests successfully executed
 
-9. Risks & Mitigation
+## 9. Risks & Mitigation
 Unavailability or poor quality of test data -->  Define data requirements early, automate data generation where possible, and maintain reusable anonymized datasets.
 Changes to requirements during test execution --> Establish a clear change management process, impact analysis on existing test cases, and maintain prioritized regression suites.
 Risk: Delays in test environment setup --> Plan and start environment setup early, and have backup environments ready.
@@ -177,14 +177,14 @@ Slow API response --> Performance testing
 Incorrect data --> API validation
 Browser/device issues -->Cross-browser/device testing
 
-10. Deliverables
+## 10. Deliverables
 - Test Plan
 - Test cases
 - API collections (Postman)
 - Automation scripts and results (Playwright)
 - Bug report
 
-11. Defect Management
+## 11. Defect Management
 All discovered issues will be documented and tracked in a defect management system.
 Each bug report will include:
 - Title
@@ -193,6 +193,6 @@ Each bug report will include:
 - Actual result
 - Severity and priority
 - Screenshots or video evidence
-12. Conclusion : 
+## 12. Conclusion : 
 This test strategy provides a structured and professional framework for validating the PeViitor job search engine home page and associated user journeys and aims to ensure that the job search engine meets all functional, performance, security, usability, and compatibility requirements. 
 By following this strategy, we aim to deliver a reliable and user-friendly home page that provides an optimal experience for users.
