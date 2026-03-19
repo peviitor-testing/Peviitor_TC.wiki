@@ -5,7 +5,6 @@ Prepared By: Dragoi Diana, Ivascu Teodor, Talmacel Ana-Maria, Ut Carmen
 Date: 19.03.2026
 
 
-■ Test Strategy – Job Search Platform
 1. Introduction
 This document outlines the testing strategy for a Job Search Platform that allows users to search for jobs using a search input and apply filters such as city, company, and work mode
 (remote/on-site/hybrid).
