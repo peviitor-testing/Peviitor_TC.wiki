@@ -155,6 +155,7 @@ Edge cases:
 
 No-result scenarios:
 - valid input but no matching jobs
+
 Additional notes:
 - Include scenarios where users enter filter values directly in search input (e.g., “Cluj remote QA”)
 
