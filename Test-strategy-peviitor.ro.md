@@ -132,14 +132,16 @@ including users with disabilities.
 ## 7. Test Data (Final)
 Valid data:
 - existing job titles (e.g., “QA”, “Java Developer”)
-- valid cities (e.g., Cluj, Bucure■ti)
+- valid cities (e.g., Cluj, Bucuresti)
 - valid companies
 - valid work modes (remote, hybrid, on-site)
+
 Invalid data:
 - non-existing cities
 - random strings (e.g., “xyz123”)
 - invalid work modes
 - special characters
+
 Edge cases:
 - very long input (>500 characters)
 - empty search
