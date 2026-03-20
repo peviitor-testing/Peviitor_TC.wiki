@@ -92,6 +92,7 @@ Browsers:
 - Mozilla Firefox (latest 2 versions)
 - Microsoft Edge (latest 2 versions)
 - Safari (latest 2 versions, where applicable)
+
 Devices & Resolutions:
 - Desktop: 1920 × 1080 (large), 1366 × 768 (medium)
 - Mobile: 360 × 640 (small), 375 × 667 (medium), 414 × 896 (large)
