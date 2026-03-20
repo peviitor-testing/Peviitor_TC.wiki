@@ -152,6 +152,7 @@ Edge cases:
 - all filters + search combinations
 - zero results scenarios
 - UI/UX edge cases (overlapping input, rapid typing)
+
 No-result scenarios:
 - valid input but no matching jobs
 Additional notes:
