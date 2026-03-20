@@ -96,6 +96,7 @@ Devices & Resolutions:
 - Desktop: 1920 × 1080 (large), 1366 × 768 (medium)
 - Mobile: 360 × 640 (small), 375 × 667 (medium), 414 × 896 (large)
 - Tablet : small (768 × 1024) , medium (880x1120) , large (1024x1366)
+
 Approach:
 - Validate responsive layout
 - Check search input, filters, and buttons
