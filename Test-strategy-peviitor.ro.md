@@ -147,9 +147,8 @@ Valid data:
 * city inputs with at least 1 character, 
 * company names with at least 3 characters, 
 * single or multiple filter selections (city, company, work mode)
-- valid cities (e.g., Cluj, Bucuresti)
-- valid companies
-- valid work modes (remote, hybrid, on-site)
+- valid cities/companies/work modes in the search input
+
 
 Invalid data:
 - 
