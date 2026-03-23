@@ -151,9 +151,10 @@ Valid data:
 
 
 Invalid data:
-- 
+- company inputs with fewer than 3 characters
+* non-existing city, company, work mode in the search input
+* invalid city inputs
 - random strings (e.g., “xyz123”)
-- invalid work modes
 - special characters
 
 Edge cases:
