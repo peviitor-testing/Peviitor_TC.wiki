@@ -162,8 +162,6 @@ Edge cases:
 - empty search
 - special characters and numbers
 - case sensitivity (QA vs qa)
-- non-existing keywords, cities, or companies
-- invalid work modes
 - all filters + search combinations
 - zero results scenarios
 - UI/UX edge cases (overlapping input, rapid typing)
