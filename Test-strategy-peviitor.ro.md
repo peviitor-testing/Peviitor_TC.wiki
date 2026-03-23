@@ -15,10 +15,15 @@ In Scope:
 - Job listing results
 - Filters:
    * City input with at least one character
+
    * Company input with at least three characters
+
    * Work mode: checkbox selection
+
    * Single/multi-select filters
+
    * Combined filters: correct results
+
 - API endpoints for job search
 - UI (layout, buttons, links, job card display) and responsive behavior
 - Testing  types:
