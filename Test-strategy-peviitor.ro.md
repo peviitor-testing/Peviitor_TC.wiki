@@ -13,17 +13,7 @@ This strategy defines the testing scope, approach, environments, and deliverable
 In Scope:
 - Job search functionality
 - Job listing results
-- Filters:
-   * City input with at least one character
-
-   * Company input with at least three characters
-
-   * Work mode: checkbox selection
-
-   * Single/multi-select filters
-
-   * Combined filters: correct results
-
+- Filters (city, company, work mode)
 - API endpoints for job search
 - UI (layout, buttons, links, job card display) and responsive behavior
 - Testing  types:
@@ -57,7 +47,16 @@ Out of Scope:
 ## 4. Test Approach
 4.1 Functional Testing
 - Search input: valid/invalid, empty, special characters
-- Filters: individual  (company, city and work mode) and combined
+- Filters: 
+   * City input with at least one character
+
+   * Company input with at least three characters
+
+   * Work mode: checkbox selection
+
+   * Single/multi-select filters
+
+   * Combined filters: correct results
 - Interaction: search + filters
 - Negative scenarios: no results, invalid combinations
 - Verify that expired or invalid jobs are not displayed or are clearly remarked according to requirements.
