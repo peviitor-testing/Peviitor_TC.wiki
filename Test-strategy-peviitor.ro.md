@@ -209,6 +209,49 @@ Each bug report will include:
 - Actual result
 - Severity and priority
 - Screenshots or video evidence
-## 12. Conclusion : 
+
+## 12.Tools
+**Test management&Documentation:**
+Github 
+GoogleSheets
+
+**API Testing:**
+Swagger - for API documentation and endpoint validation
+Postman - for manual API testing and collections
+Github Actions - worlkflows and deploy
+Github Issues - bugs and data base
+
+**Bug Tracking:**
+Github Issues 
+Sentry
+
+**UI : **
+Figma - for design 
+
+**Performance Testing:**
+Apache Jmeter
+
+**Data base:**
+Apache Solr
+
+**CI/CD : **
+Github Actions
+Docker 
+
+**Automation testing:**
+Playwright - reporting , regression testing
+Allure Reporting 
+VS Code
+Pycharm
+Selenium 
+Java 
+Karate (Java) - Api
+Robot framework 
+
+
+
+
+ 
+## 13. Conclusion : 
 This test strategy provides a structured and professional framework for validating the PeViitor job search engine home page and associated user journeys and aims to ensure that the job search engine meets all functional, performance, security, usability, and compatibility requirements. 
 By following this strategy, we aim to deliver a reliable and user-friendly home page that provides an optimal experience for users.
