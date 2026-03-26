@@ -42,6 +42,15 @@ Companies / HR departments
 
 ## **3. Functional Requirements**
 
+**3.0 . Home page**
+- The system must display a main headline (e.g., “Locul de muncă visat la un click distanță” / “Your dream job at one click away”) on the landing page.
+
+- The system must display the total number of available jobs in Romania (e.g., “Over 12840 jobs in Romania updated daily”).
+
+- The system must update this number daily based on backend data.
+
+
+
 _**____3.1 Job Search____**_
 
 The user can search for jobs by:
