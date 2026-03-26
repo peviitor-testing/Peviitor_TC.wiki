@@ -9,8 +9,15 @@ The platform aggregates job listings from multiple sources (company websites, AN
 **Main purpose:**
 - simplifying the job search process
 - centralizing job offers
+- Enable job search by keywords and location.
+- Provide an overview of the total number of available jobs in Romania, updated daily.
 
 ## **2. General System Description**
+
+**2.0 2. Stakeholders**
+Candidate / end user searching for a job.
+
+Administrator / technical team of peviitor.ro (content and infrastructure management).
 
 _**2.1 System Type**_
 
