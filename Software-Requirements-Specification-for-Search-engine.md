@@ -15,9 +15,10 @@ The platform aggregates job listings from multiple sources (company websites, AN
 ## **2. General System Description**
 
 **2.0 2. Stakeholders**
-Candidate / end user searching for a job.
 
-Administrator / technical team of peviitor.ro (content and infrastructure management).
+- Candidate / end user searching for a job.
+
+- Administrator / technical team of peviitor.ro (content and infrastructure management).
 
 _**2.1 System Type**_
 
