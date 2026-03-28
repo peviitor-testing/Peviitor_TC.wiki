@@ -92,7 +92,7 @@ login/register functionality : ➡️ the platform does not collect personal dat
 
 **FOOTER ** : 
 
-**3.6 Community and external resources**
+**3.7 Community and external resources**
 The system must display icon links to:
 
 The organization’s LinkedIn page.
@@ -105,7 +105,7 @@ The Jitsi room used by the community.
 
 The Dev.to page listing articles tagged with “peviitor”.
 
-**3.7 Get involved and organization**
+**3.8 Get involved and organization**
 1. The system must display a “Get involved!” section, with at least the following links:
 
 - “Join our cause” (link to oportunitatisicariere.ro/#schedule).
@@ -118,11 +118,11 @@ The Dev.to page listing articles tagged with “peviitor”.
 
 - “Mission”.
 
-**3.8  Legal information**
+**3.9  Legal information**
 - The system must provide a link to “Terms of use”.
 - The system must provide a link to the “Privacy policy”.
 
-**3.9 Other info:**
+** Other info:**
 The current year (e.g., 2026).
 The text “All rights reserved” (equivalent of “Toate drepturile rezervate”).
 The organization name “ASOCIAȚIA OPORTUNITĂȚI ȘI CARIERE” as a link to its website.
