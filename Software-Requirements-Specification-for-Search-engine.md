@@ -1,7 +1,8 @@
 ## # ## **1. Introduction**
 
 _****1.1 Purpose****_
-This document describes the functional and non-functional requirements for the peviitor.ro platform, a job search engine for jobs in Romania.
+This document provides an overview of the entire Software Requirements Specification (SRS) for the Peviitor Open-Source Search Engine project. It details the purpose, scope, conventions, and intended audience to establish a shared mental model for developers, testers, and stakeholders contributing to the ecosystem.This document serves as the foundational blueprint for the ecosystem. It delineates the functional behaviors, external interfaces, and non-functional constraints required to build, maintain, and scale a massive, dynamic dataset of employment opportunities in Romania.
+
 
 _**1.2 General Description**_
 The platform aggregates job listings from multiple sources (company websites, ANOFM, Olx, Bestjobs, Edujobs) and makes them available to users in a single place.
@@ -16,6 +17,13 @@ The platform aggregates job listings from multiple sources (company websites, AN
 
 ## **2. General System Description**
 
+**Intended Audience and Reading Suggestions**
+This document is designed for a diverse audience of open-source contributors and project maintainers. The reading suggestions are tailored by role:
+Scraper Developers: Should focus heavily on the Product Scope (1.4), Definitions (1.5), and later sections detailing the API wrapper and data ingestion formatting.
+Frontend & UI Developers: Should focus on the Foreground Query Loop described in the scope and the REST API integration specifications.
+QA & Performance Engineers: Should review the scope 
+System Architects / DevOps: Should read the entire document, focusing heavily on the Apache Solr configuration, continuous integration (GitHub Actions), and server constraints.
+
 **2.0 2. Stakeholders**
 
 - Candidate / end user searching for a job
@@ -26,12 +34,36 @@ _**2.1 System Type**_
 
 Web application (frontend + backend + search engine)
 
-_**2.2 Architecture**_
+**Product Scope**
+The Peviitor ecosystem is a highly distributed, continuous data pipeline designed to centralize and democratize job listings in Romania. The system avoids dependency on external corporate codebases by extracting data directly from target websites and indexing it into a centralized repository.
+The operational context of the software is fundamentally divided into two primary processing loops:
+**The Background Ingestion Loop:** A decentralized network of over 100 specialized, automated web scrapers (written in Python, C#, and JMeter). These scrapers are triggered via CI/CD pipelines (GitHub Actions) to continuously extract, clean, structure, and push job data into the indexing engine via a secured API.
+**The Foreground Query Loop:** A reactive user interface (peviitor.ro) and the underlying indexing engine (Apache Solr). This loop handles high-volume search queries from job seekers, communicating with Solr through a PHP-based API wrapper to deliver matched employment opportunities with low latency.
 
-Frontend: ReactJS
-Backend API: PHP
-Search engine: Apache SOLR, Elastic search
-Data ingestion: automated web scrapers
+**Definitions, Acronyms, and Abbreviations**
+API (Application Programming Interface): In the context of Peviitor, this refers to the custom PHP-based wrapper that serves as the bridge between the Apache Solr index, the scrapers (for ingestion), and the frontend UI (for queries).
+Apache Solr: The core enterprise-search platform handling the indexing, storage, and retrieval of all job documents.
+CDN (Content Delivery Network): Infrastructure provided by Cloudflare used to securely and rapidly deliver the frontend UI assets over HTTPS.
+CI/CD (Continuous Integration / Continuous Deployment): Represented primarily by GitHub Actions, which utilizes custom YML files on free Linux machines to automate the execution of web scrapers.
+JMeter (Apache JMeter): An open-source application repurposed within the Peviitor ecosystem to both write/execute automated web scrapers and conduct performance/load testing on the system's infrastructure.
+Scraper: A technology-agnostic script designed to navigate a specific corporate career website, extract job listing data, format it, and push it to the Peviitor API.
+UI: User Interface; specifically, the web-based search engine interface built with JavaScript, HTML5, and CSS3.
+
+
+_**2.2 Architecture**_
+The core system architecture consists of several interconnected modules:
+**The Extraction Layer:** A decentralized network of automated scripts (JMeter, Python, C#) triggered by GitHub Actions.
+**The Gateway & Processing Layer (Central API):** A PHP-based wrapper hosted on a dedicated Application Web Server. It receives structured data from the scrapers, cleanses it, updates the index, and serves formatted results to the frontend.
+**The Storage & Retrieval Layer (Apache Solr):** The core enterprise search engine maintaining the production index of all job listings.
+**The Presentation Layer (UI):** A web-based frontend (peviitor.ro) delivered via the Cloudflare CDN.
+Frontend UI: Constructed using JavaScript, ReactJS, HTML5, and CSS3. It is served over HTTP/1.1 (secured by HTTPS) and distributed globally via the Cloudflare CDN.
+
+**Communication/Network Interfaces**
+To ensure data integrity, low latency, and high availability, the following communication standards must be maintained:
+HTTPS/TLS: All communications between the user's browser, the scrapers, and the central API must be encrypted using HTTPS to prevent man-in-the-middle attacks and ensure data integrity.
+Content Delivery Network (CDN): The frontend search engine (peviitor.ro) must utilize the Cloudflare CDN infrastructure. This ensures global load balancing, rapid asset delivery, and protection against Distributed Denial of Service (DDoS) attacks.
+Data Format: All payloads transferred between the scrapers, the API, and the frontend UI must strictly adhere to the JSON (JavaScript Object Notation) format.
+
 
 _**_2.3 Target Users_**_
 
