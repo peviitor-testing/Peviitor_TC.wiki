@@ -69,15 +69,10 @@ _**2.2 Architecture**_
 
 **The system architecture includes four major layers:**
 
-**Extraction Layer** – automated scrapers extracting job data
-Processing Layer – PHP API gateway validating and cleaning data
-Storage Layer – Apache Solr indexing and retrieval engine
-Presentation Layer – web interface for job seekers
-**The Extraction Layer:** A decentralized network of automated scripts (JMeter, Python, C#) triggered by GitHub Actions.
-**The Gateway & Processing Layer (Central API):** A PHP-based wrapper hosted on a dedicated Application Web Server. It receives structured data from the scrapers, cleanses it, updates the index, and serves formatted results to the frontend.
-**The Storage & Retrieval Layer (Apache Solr):** The core enterprise search engine maintaining the production index of all job listings.
-**The Presentation Layer (UI):** A web-based frontend (peviitor.ro) delivered via the Cloudflare CDN.
-Frontend UI: Constructed using JavaScript, ReactJS, HTML5, and CSS3. It is served over HTTP/1.1 (secured by HTTPS) and distributed globally via the Cloudflare CDN.
+**Extraction Layer** – automated scrapers extracting job data (JMeter, Python, C#) triggered by GitHub Actions. 
+**The Gateway & Processing Layer (Central API):** – PHP API gateway validating and cleaning  hosted on a dedicated Application Web Server. It receives structured data from the scrapers, cleanses it, updates the index, and serves formatted results to the frontend.
+**The Storage & Retrieval Layer (Apache Solr):**  – The core enterprise search engine maintaining the production index of all job listings.
+**The Presentation Layer (UI):** web interface for job seekers (peviitor.ro), constructed using JavaScript, ReactJS, HTML5, and CSS3. It is served over HTTP/1.1 (secured by HTTPS) and distributed globally via the Cloudflare CDN.
 
 **Communication/Network Interfaces**
 To ensure data integrity, low latency, and high availability, the following communication standards must be maintained:
