@@ -45,24 +45,27 @@ Web application (frontend + backend + search engine)
 **Product Scope**
 The Peviitor ecosystem is a distributed data aggregation and search platform designed to collect, index, and present job listings from corporate websites. The system avoids dependency on external corporate codebases by extracting data directly from target websites and indexing it into a centralized repository.
 
-The operational context of the software is fundamentally divided into two primary processing loops:
-**The Background Ingestion Loop:** A network of over 100 specialized, automated web scrapers (**written in Python, C#, and JMeter**). These scrapers are triggered via** CI/CD pipelines (GitHub Actions)** to continuously extract, clean, structure, and push job data into the indexing engine via a secured API.
+**The operational context of the software** is fundamentally divided into two primary processing loops:
 
-**The Foreground Query Loop:** The frontend search interface communicates with a centralized search engine to retrieve job listings in real time. This loop handles high-volume search queries from job seekers, communicating with Solr through a PHP-based API wrapper to deliver matched employment opportunities with low latency.
+-**The Background Ingestion Loop:** A network of over 100 specialized, automated web scrapers (**written in Python, C#, and JMeter**). These scrapers are triggered via** CI/CD pipelines (GitHub Actions)** to continuously extract, clean, structure, and push job data into the indexing engine via a secured API.
+
+-**The Foreground Query Loop:** The frontend search interface communicates with a centralized search engine to retrieve job listings in real time. This loop handles high-volume search queries from job seekers, communicating with Solr through a PHP-based API wrapper to deliver matched employment opportunities with low latency.
 **Key technologies include:**
-Apache Solr (indexing and search)
-PHP API wrapper
-Cloudflare CDN
-Web frontend (HTML, CSS, JavaScript)
+- Apache Solr (indexing and search)
+- PHP API wrapper
+- Cloudflare CDN
+- Web frontend (HTML, CSS, JavaScript)
 
-**Definitions, Acronyms, and Abbreviations**
-API (Application Programming Interface): In the context of Peviitor, this refers to the custom PHP-based wrapper that serves as the bridge between the Apache Solr index, the scrapers (for ingestion), and the frontend UI (for queries).
-Apache Solr: The core enterprise-search platform handling the indexing, storage, and retrieval of all job documents.
-CDN (Content Delivery Network): Infrastructure provided by Cloudflare used to securely and rapidly deliver the frontend UI assets over HTTPS.
-CI/CD (Continuous Integration / Continuous Deployment): Represented primarily by GitHub Actions, which utilizes custom YML files on free Linux machines to automate the execution of web scrapers.
-JMeter (Apache JMeter): An open-source application repurposed within the Peviitor ecosystem to both write/execute automated web scrapers and conduct performance/load testing on the system's infrastructure.
-Scraper: A technology-agnostic script designed to navigate a specific corporate career website, extract job listing data, format it, and push it to the Peviitor API.
-UI: User Interface; specifically, the web-based search engine interface built with JavaScript, HTML5, and CSS3.
+**Definitions, Acronyms, and Abbreviations**:
+
+- **API (Application Programming Interface): **In the context of Peviitor, this refers to the custom PHP-based wrapper that serves as the bridge between the Apache Solr index, the scrapers (for ingestion), and the frontend UI (for queries).
+
+- **Apache Solr:** The core enterprise-search platform handling the indexing, storage, and retrieval of all job documents.
+- **CDN (Content Delivery Network):** Infrastructure provided by Cloudflare used to securely and rapidly deliver the frontend UI assets over HTTPS.
+- **CI/CD (Continuous Integration / Continuous Deployment):** Represented primarily by GitHub Actions, which utilizes custom YML files on free Linux machines to automate the execution of web scrapers.
+- **JMeter (Apache JMeter):** An open-source application repurposed within the Peviitor ecosystem to both write/execute automated web scrapers and conduct performance/load testing on the system's infrastructure.
+- **Scraper: **A technology-agnostic script designed to navigate a specific corporate career website, extract job listing data, format it, and push it to the Peviitor API.
+- U**I:** User Interface; specifically, the web-based search engine interface built with JavaScript, HTML5, and CSS3.
 
 
 _**2.2 Architecture**_
@@ -91,6 +94,15 @@ Job seekers
 
 
 ## **3. Functional Requirements**
+ 
+**Product Functions**
+
+The system performs the following core operations:
+- Automated job data extraction
+- Data cleansing and standardization
+- Job document indexing
+- Search query processing
+- API key management for developers
 
 **3.0 . Home page**
 - The system must display a main headline (e.g., “Locul de muncă visat la un click distanță” / “Your dream job at one click away”) on the landing page.
