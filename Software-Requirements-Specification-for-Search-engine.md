@@ -26,16 +26,16 @@ The platform aggregates job listings from multiple sources (company websites, AN
 **Intended Audience and Reading Suggestions**
 This document targets several categories of stakeholders:
 
-- Scraper Developers
+- **Scraper Developers**
 Responsible for maintaining data extraction scripts from corporate career portals.
 
-- Frontend Developers
+- **Frontend Developers**
 Develop and maintain the web interface for job search functionality.
 
-- QA & Performance Engineers
+- Q**A & Performance Engineers**
 Ensure system reliability and validate performance through load testing.
 
-- System Architects / DevOps
+- **System Architects / DevOps**
 Responsible for infrastructure management, deployment pipelines, and database optimization.
 
 _**2.1 System Type**_
