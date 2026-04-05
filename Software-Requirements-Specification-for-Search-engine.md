@@ -17,28 +17,43 @@ The platform aggregates job listings from multiple sources (company websites, AN
 
 ## **2. General System Description**
 
-**Intended Audience and Reading Suggestions**
-This document is designed for a diverse audience of open-source contributors and project maintainers. The reading suggestions are tailored by role:
-Scraper Developers: Should focus heavily on the Product Scope (1.4), Definitions (1.5), and later sections detailing the API wrapper and data ingestion formatting.
-Frontend & UI Developers: Should focus on the Foreground Query Loop described in the scope and the REST API integration specifications.
-QA & Performance Engineers: Should review the scope 
-System Architects / DevOps: Should read the entire document, focusing heavily on the Apache Solr configuration, continuous integration (GitHub Actions), and server constraints.
-
 **2.0 2. Stakeholders**
 
 - Candidate / end user searching for a job
 - Administrator / technical team of peviitor.ro (content and infrastructure management)
 - Volunteers
 
+**Intended Audience and Reading Suggestions**
+This document targets several categories of stakeholders:
+
+Scraper Developers
+Responsible for maintaining data extraction scripts from corporate career portals.
+
+Frontend Developers
+Develop and maintain the web interface for job search functionality.
+
+QA & Performance Engineers
+Ensure system reliability and validate performance through load testing.
+
+System Architects / DevOps
+Responsible for infrastructure management, deployment pipelines, and database optimization.
+
 _**2.1 System Type**_
 
 Web application (frontend + backend + search engine)
 
 **Product Scope**
-The Peviitor ecosystem is a highly distributed, continuous data pipeline designed to centralize and democratize job listings in Romania. The system avoids dependency on external corporate codebases by extracting data directly from target websites and indexing it into a centralized repository.
+The Peviitor ecosystem is a distributed data aggregation and search platform designed to collect, index, and present job listings from corporate websites. The system avoids dependency on external corporate codebases by extracting data directly from target websites and indexing it into a centralized repository.
+
 The operational context of the software is fundamentally divided into two primary processing loops:
-**The Background Ingestion Loop:** A decentralized network of over 100 specialized, automated web scrapers (written in Python, C#, and JMeter). These scrapers are triggered via CI/CD pipelines (GitHub Actions) to continuously extract, clean, structure, and push job data into the indexing engine via a secured API.
-**The Foreground Query Loop:** A reactive user interface (peviitor.ro) and the underlying indexing engine (Apache Solr). This loop handles high-volume search queries from job seekers, communicating with Solr through a PHP-based API wrapper to deliver matched employment opportunities with low latency.
+**The Background Ingestion Loop:** A network of over 100 specialized, automated web scrapers (**written in Python, C#, and JMeter**). These scrapers are triggered via** CI/CD pipelines (GitHub Actions)** to continuously extract, clean, structure, and push job data into the indexing engine via a secured API.
+
+**The Foreground Query Loop:** The frontend search interface communicates with a centralized search engine to retrieve job listings in real time. This loop handles high-volume search queries from job seekers, communicating with Solr through a PHP-based API wrapper to deliver matched employment opportunities with low latency.
+**Key technologies include:**
+Apache Solr (indexing and search)
+PHP API wrapper
+Cloudflare CDN
+Web frontend (HTML, CSS, JavaScript)
 
 **Definitions, Acronyms, and Abbreviations**
 API (Application Programming Interface): In the context of Peviitor, this refers to the custom PHP-based wrapper that serves as the bridge between the Apache Solr index, the scrapers (for ingestion), and the frontend UI (for queries).
