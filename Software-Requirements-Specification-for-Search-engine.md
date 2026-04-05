@@ -66,7 +66,13 @@ UI: User Interface; specifically, the web-based search engine interface built wi
 
 
 _**2.2 Architecture**_
-The core system architecture consists of several interconnected modules:
+
+**The system architecture includes four major layers:**
+
+**Extraction Layer** – automated scrapers extracting job data
+Processing Layer – PHP API gateway validating and cleaning data
+Storage Layer – Apache Solr indexing and retrieval engine
+Presentation Layer – web interface for job seekers
 **The Extraction Layer:** A decentralized network of automated scripts (JMeter, Python, C#) triggered by GitHub Actions.
 **The Gateway & Processing Layer (Central API):** A PHP-based wrapper hosted on a dedicated Application Web Server. It receives structured data from the scrapers, cleanses it, updates the index, and serves formatted results to the frontend.
 **The Storage & Retrieval Layer (Apache Solr):** The core enterprise search engine maintaining the production index of all job listings.
