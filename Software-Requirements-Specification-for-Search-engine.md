@@ -64,8 +64,8 @@ The Peviitor ecosystem is a distributed data aggregation and search platform des
 - **CDN (Content Delivery Network):** Infrastructure provided by Cloudflare used to securely and rapidly deliver the frontend UI assets over HTTPS.
 - **CI/CD (Continuous Integration / Continuous Deployment):** Represented primarily by GitHub Actions, which utilizes custom YML files on free Linux machines to automate the execution of web scrapers.
 - **JMeter (Apache JMeter):** An open-source application repurposed within the Peviitor ecosystem to both write/execute automated web scrapers and conduct performance/load testing on the system's infrastructure.
-- **Scraper: **A technology-agnostic script designed to navigate a specific corporate career website, extract job listing data, format it, and push it to the Peviitor API.
-- U**I:** User Interface; specifically, the web-based search engine interface built with JavaScript, HTML5, and CSS3.
+- **Scraper :** A technology-agnostic script designed to navigate a specific corporate career website, extract job listing data, format it, and push it to the Peviitor API.
+- **UI:** User Interface; specifically, the web-based search engine interface built with JavaScript, HTML5, and CSS3.
 
 
 _**2.2 Architecture**_
