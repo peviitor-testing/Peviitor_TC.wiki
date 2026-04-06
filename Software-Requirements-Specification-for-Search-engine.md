@@ -20,7 +20,6 @@ The Peviitor ecosystem is a distributed data aggregation and search platform des
 **1.3 Definitions, Acronyms, and Abbreviations**:
 
 - **API (Application Programming Interface):** In the context of Peviitor, this refers to the custom PHP-based wrapper that serves as the bridge between the Apache Solr index, the scrapers (for ingestion), and the frontend UI (for queries).
-
 - **Apache Solr:** The core enterprise-search platform handling the indexing, storage, and retrieval of all job documents.
 - **CDN (Content Delivery Network):** Infrastructure provided by Cloudflare used to securely and rapidly deliver the frontend UI assets over HTTPS.
 - **CI/CD (Continuous Integration / Continuous Deployment):** Represented primarily by GitHub Actions, which utilizes custom YML files on free Linux machines to automate the execution of web scrapers.
@@ -76,11 +75,20 @@ The system consists of multiple integrated components :
 _**2.2 Architecture**_
 
 
-System workflow 
+**System workflow** 
 Search flow: User inputs query --> Frontend --> Backend --> Search engine --> Results displayed
 Data ingestion flow :  Scraper extracts data --> Backend --> Indexed --> Jobs searchable
 
-**The system architecture includes four major layers:**
+**Technologies:**
+- Frontend : HTML, CSS, React JS
+- Backend : PHP
+- Search Engine : Apache Solr
+- Scraping : Python/Java/JS
+- CI/CD Github Actions
+- Sentry
+
+**Logical architecture:**
+The system architecture includes four major layers:
 
 **Extraction Layer** – automated scrapers extracting job data (JMeter, Python, C#) triggered by GitHub Actions. 
 **The Gateway & Processing Layer (Central API):** – PHP API gateway validating and cleaning  hosted on a dedicated Application Web Server. It receives structured data from the scrapers, cleanses it, updates the index, and serves formatted results to the frontend.
@@ -295,7 +303,13 @@ sends a job through the API
 
 job appears in the system
 
-## **7. Limitations**
+## **7. Acceptance criteria: **
+- All test cases executed
+- >96% pass rate
+- No critical defects
+
+
+## **8. Limitations**
 
 Dependency on:
 
@@ -303,7 +317,7 @@ the structure of external websites (scrapers)
 
 Possible errors if the source websites change.
 
-## **8. Future Improvements**
+## **9. Future Improvements**
 
 AI for automatic aggregation (planned)
 Job notifications
