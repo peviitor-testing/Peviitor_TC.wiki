@@ -297,28 +297,124 @@ _**5.3 Data Layer**_
 
 Apache SOLR (indexing and search)
 
-## **6. Main Use Cases**
+## **6. 0. System Features
+6.1 Job Search
+Description
+Allows users to search for job listings using keywords.
 
-UC1 – Job Search
-Actor: User
+Actors
+User
+Preconditions
+System is online
+Job index is available
+Main Flow
+User enters a keyword
+Request is sent to backend
+Backend queries search engine
+Results are displayed
+Postconditions
+Relevant jobs are shown
+Functional Requirements
+FR-1: The system shall allow text-based search queries
+FR-2: The system shall return relevant results
+FR-3: The system may support partial matching
+6.2 Filtering
+Description
+Allows users to refine search results.
 
-enters a keyword
+Actors
+User
+Main Flow
+User selects filters
+System applies filters
+Results update dynamically
+Functional Requirements
+FR-4: Filter by location
+FR-5: Filter by company
+FR-6: Filter by job type (optional)
+6.3 Job Listing
+Description
+Displays job results.
 
-sees the list of jobs
+Actors
+User
+Functional Requirements
+FR-7: Display job title, company, location, link
+FR-8: Support pagination or infinite scroll
+6.4 Job Redirect
+Description
+Redirects users to original job postings.
 
-UC2 – Filtering
-Actor: User
+Main Flow
+User clicks job
+System redirects externally
+Functional Requirements
+FR-9: Redirect to original URL
+FR-10: Ensure fast and secure redirection
+6.5 Data Aggregation
+Description
+Automatically collects job listings.
 
-selects a city
+Actors
+Scraper
+Backend
+Main Flow
+Scraper extracts data
+Data is normalized
+Data is sent to backend
+Data is indexed
+Functional Requirements
+FR-11: Automatic job collection
+FR-12: Duplicate detection
+FR-13: Data validation
+6.6 API Integration
+Description
+Allows companies to manage job listings.
 
-sees filtered results
+Actors
+Companies
+Backend API
+Main Flow
+API request sent
+Request validated
+Data stored/updated
+Functional Requirements
+FR-14: Create jobs
+FR-15: Update jobs
+FR-16: Delete jobs
+FR-17: API key authentication
+6.7 Data Indexing
+Description
+Indexes job listings for fast search.
 
-UC3 – Add Job
-Actor: Company
+Actors
+Backend
+Search engine
+Functional Requirements
+FR-18: Index job listings
+FR-19: Incremental updates
+FR-20: Periodic refresh
+6.8 Error Handling
+Description
+Handles errors and failures.
 
-sends a job through the API
+Functional Requirements
+FR-21: User-friendly error messages
+FR-22: Fallback page on downtime
+FR-23: Error logging
+6.9 Performance Optimization
+Description
+Improves system efficiency.
 
-job appears in the system
+Functional Requirements
+FR-24: Response time under 2 seconds
+FR-25: Caching frequently used queries
+FR-26: CDN usage **
+- visitors (job seekers)
+- administrators 
+- developers (volunteers)
+
+
 
 ## **7. Acceptance criteria: **
 - All test cases executed
