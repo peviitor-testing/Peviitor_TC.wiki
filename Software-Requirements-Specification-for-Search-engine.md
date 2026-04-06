@@ -106,7 +106,9 @@ Methods :
 </div></div><p style="color: rgb(29, 29, 29); font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif; font-size: 13px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">All modification requests require a<span> </span><strong>valid API key</strong>.</p><!--EndFragment-->
 </body>
 </html>
-**The Storage & Retrieval Layer (Apache Solr): ** – The core enterprise search engine maintaining the production index of all job listings.
+
+**The Storage & Retrieval Layer (Apache Solr):** – The core enterprise search engine maintaining the production index of all job listings.
+
 
 **The Presentation Layer (UI):** web interface for job seekers (peviitor.ro), constructed using JavaScript, ReactJS, HTML5, and CSS3. It is served over HTTP/1.1 (secured by HTTPS) and distributed globally via the Cloudflare CDN.
 
