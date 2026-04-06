@@ -96,17 +96,17 @@ The system architecture includes four major layers:
 <html>
 <body>
 <!--StartFragment--><p style="color: rgb(29, 29, 29); font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif; font-size: 13px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">The API acts as a middleware between scrapers, frontend UI, and Apache Solr.</p><p style="color: rgb(29, 29, 29); font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif; font-size: 13px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">Supported operations:</p><div class="yiv8591464225ydpc5da545eTyagGW_tableContainer" style="line-height: 1.5; color: rgb(29, 29, 29); font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif; font-size: 13px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><div class="yiv8591464225ydpc5da545egroup yiv8591464225ydpc5da545eTyagGW_tableWrapper yiv8591464225ydpc5da545eflex yiv8591464225ydpc5da545eflex-col-reverse yiv8591464225ydpc5da545ew-fit" style="line-height: 1.5;">
-Method | Purpose
--- | --
-GET | Retrieve job listings
-POST | Insert new job data
-PUT | Update job documents
-DELETE | Remove outdated jobs
+Methods : 
+
+- GET - Retrieve job listings
+- POST -  Insert new job data
+- PUT -  Update job documents
+- DELETE -  Remove outdated jobs
 
 </div></div><p style="color: rgb(29, 29, 29); font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif; font-size: 13px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">All modification requests require a<span> </span><strong>valid API key</strong>.</p><!--EndFragment-->
 </body>
 </html>
-**The Storage & Retrieval Layer (Apache Solr):**  – The core enterprise search engine maintaining the production index of all job listings.
+**The Storage & Retrieval Layer (Apache Solr): ** – The core enterprise search engine maintaining the production index of all job listings.
 
 **The Presentation Layer (UI):** web interface for job seekers (peviitor.ro), constructed using JavaScript, ReactJS, HTML5, and CSS3. It is served over HTTP/1.1 (secured by HTTPS) and distributed globally via the Cloudflare CDN.
 
