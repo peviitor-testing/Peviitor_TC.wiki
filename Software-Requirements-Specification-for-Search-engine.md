@@ -228,7 +228,21 @@ DDoS protection
 <p data-start="5693" data-end="5746">All communication between system components must use:</p>
 <p data-start="5748" data-end="5786"><strong data-start="5748" data-end="5785">JSON (JavaScript Object Notation)</strong>.</p>
 <hr data-start="5788" data-end="5791">
-<h2 data-section-id="t2jt2n" data-start="5793" data-end="5812">2.5 Stakeholders</h2>
+
+## 6. System Workflows
+**6.1 Search Flow**
+- User inputs query
+- Frontend sends request
+- Backend queries search engine
+- Results displayed
+
+**6.2 Data Ingestion Flow**
+- Scraper extracts jobs
+- Data sent to backend
+- Data indexed
+- Jobs become searchable
+
+<h2 data-section-id="t2jt2n" data-start="5793" data-end="5812">2.6 Stakeholders</h2>
 <p data-start="5814" data-end="5846">The system stakeholders include:</p>
 <ul data-start="5848" data-end="5942">
 <li data-section-id="1oyacf3" data-start="5848" data-end="5873">
@@ -537,37 +551,25 @@ FR-24: Response time under 2 seconds
 FR-25: Caching frequently used queries
 FR-26: CDN usage
 
-# 6. System Workflows
-## 6.1 Search Flow
-- User inputs query
-- Frontend sends request
-- Backend queries search engine
-- Results displayed
 
-## 6.2 Data Ingestion Flow
-- Scraper extracts jobs
-- Data sent to backend
-- Data indexed
-- Jobs become searchable
-
-# 7. Acceptance criteria:
+# 6. Acceptance criteria:
 - All test cases executed
 - >96% pass rate
 - No critical defects
 
 
-# 8. Limitations
+# 7. Limitations
 
 **Dependency on:**
 
 - The structure of external websites (scrapers)
 - Possible errors if the source websites change
 
-## **9. Future Improvements**
+## **8. Future Improvements**
 
 AI for automatic aggregation (planned)
 Job notifications
 
-## **10. Conclusion**
+## **9. Conclusion**
 
 peviitor.ro is an open-source job search engine designed to centralize and simplify access to employment opportunities in Romania, using modern technologies and automation.
