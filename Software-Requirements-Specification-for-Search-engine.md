@@ -1,9 +1,9 @@
- ## **1. Introduction**
+#  1. Introduction
 
-_****1.1 Purpose****_
+## 1.1 Purpose
 This document provides an overview of the entire Software Requirements Specification (SRS) for the Peviitor Open-Source Search Engine project. It details the purpose, scope, conventions, and intended audience to establish a shared mental model for developers, testers, and stakeholders contributing to the ecosystem.This document serves as the foundational blueprint for the ecosystem. It delineates the functional behaviors, external interfaces, and non-functional constraints required to build, maintain, and scale a massive, dynamic dataset of employment opportunities in Romania.
 
-**1.2 Product Scope**
+## 1.2 Product Scope
 The Peviitor ecosystem is a distributed data aggregation and search platform designed to collect, index, and present job listings from corporate websites. The system avoids dependency on external corporate codebases by extracting data directly from target websites and indexing it into a centralized repository.
 
 **The operational context of the software** is fundamentally divided into two primary processing loops:
@@ -17,17 +17,17 @@ The Peviitor ecosystem is a distributed data aggregation and search platform des
 - Cloudflare CDN
 - Web frontend (HTML, CSS, JavaScript)
 
-**1.3 Definitions, Acronyms, and Abbreviations**:
+## 1.3 Definitions, Acronyms, and Abbreviations
 
-- **API (Application Programming Interface):** In the context of Peviitor, this refers to the custom PHP-based wrapper that serves as the bridge between the Apache Solr index, the scrapers (for ingestion), and the frontend UI (for queries).
-- **Apache Solr:** The core enterprise-search platform handling the indexing, storage, and retrieval of all job documents.
-- **CDN (Content Delivery Network):** Infrastructure provided by Cloudflare used to securely and rapidly deliver the frontend UI assets over HTTPS.
-- **CI/CD (Continuous Integration / Continuous Deployment):** Represented primarily by GitHub Actions, which utilizes custom YML files on free Linux machines to automate the execution of web scrapers.
-- **JMeter (Apache JMeter):** An open-source application repurposed within the Peviitor ecosystem to both write/execute automated web scrapers and conduct performance/load testing on the system's infrastructure.
-- **Scraper :** A technology-agnostic script designed to navigate a specific corporate career website, extract job listing data, format it, and push it to the Peviitor API.
-- **UI:** User Interface; specifically, the web-based search engine interface built with JavaScript, HTML5, and CSS3.
+- **API (Application Programming Interface):** In the context of Peviitor, this refers to the custom PHP-based wrapper that serves as the bridge between the Apache Solr index, the scrapers (for ingestion), and the frontend UI (for queries)
+- **Apache Solr:** The core enterprise-search platform handling the indexing, storage, and retrieval of all job documents
+- **CDN (Content Delivery Network):** Infrastructure provided by Cloudflare used to securely and rapidly deliver the frontend UI assets over HTTPS
+- **CI/CD (Continuous Integration / Continuous Deployment):** Represented primarily by GitHub Actions, which utilizes custom YML files on free Linux machines to automate the execution of web scrapers
+- **JMeter (Apache JMeter):** An open-source application repurposed within the Peviitor ecosystem to both write/execute automated web scrapers and conduct performance/load testing on the system's infrastructure
+- **Scraper :** A technology-agnostic script designed to navigate a specific corporate career website, extract job listing data, format it, and push it to the Peviitor API
+- **UI:** User Interface; specifically, the web-based search engine interface built with JavaScript, HTML5, and CSS3
 
-_**1.4 General Description**_
+## 1.4 General Description
 The platform aggregates job listings from multiple sources (company websites, ANOFM, Olx, Bestjobs, Edujobs) and makes them available to users in a single place.
 
 **Main purpose:**
@@ -38,7 +38,7 @@ The platform aggregates job listings from multiple sources (company websites, AN
 - completely free for candidates and companies
 - no GDPR included
 
-**1.5 1.4 Intended Audience**
+## 1.5 1.4 Intended Audience
 
 This document targets the following stakeholders:
 
@@ -263,9 +263,9 @@ Job seekers in Romania
 </html>
 
 
-## **3. Functional Requirements**
+# 3. Functional Requirements
  
-**3.0 Product Functions**
+## 3.0 Product Functions
 
 The system performs the following core operations:
 
@@ -278,49 +278,46 @@ The system performs the following core operations:
 - Data cleansing and standardization
 - Job document indexing
 
-**3.1 . Home page**
+## 3.1 . Home page
 - The system must display a main headline (e.g., “Locul de muncă visat la un click distanță” / “Your dream job at one click away”) on the landing page.
-
-- The system must display the total number of available jobs in Romania (e.g., “Over 12840 jobs in Romania updated daily”).
-
-- The system must update this number daily based on backend data.
-- The system must display a functional search field with a placeholder " Cauta un loc de munca" where the end-users can type the job name and a place holder "Adauga o locatie" where useers can click on it and select from a dropdown list a UAT.
-- The system must display a functional search button which redirects on the page with the jobs. 
+- The system must display the total number of available jobs in Romania (e.g., “Over 12840 jobs in Romania updated daily”)
+- The system must update this number daily based on backend data
+- The system must display a functional search field with a placeholder " Cauta un loc de munca" where the end-users can type the job name and a place holder "Adauga o locatie" where useers can click on it and select from a dropdown list a UAT
+- The system must display a functional search button which redirects on the page with the jobs
 - The system must display a footer with the links : "Alătură-te cauzei noastre](https://oportunitatisicariere.ro/#schedule), [Cum poți ajuta](https://oportunitatisicariere.ro/index.html#how-contribute), [Despre noi](https://oportunitatisicariere.ro/#team), [Misiune](https://oportunitatisicariere.ro/index.html#our-mission), [Condiții de utilizare](https://peviitor.ro/#/conditii-de-utilizare), [Politica de confidențialitate](https://peviitor.ro/#/politica-de-confidentialitate), some social media links (linkedin, discord, github, jitzi, dev) and the text © 2026 - Toate drepturile rezervate [ASOCIAȚIA OPORTUNITĂȚI ȘI CARIERE](https://www.oportunitatisicariere.ro/)
 
-_**____3.2 Logo ____**_
-The system must display a functional logo which on click redirects to the homepage.
+## 3.2 Logo
+The system must display a functional logo which on click redirects to the homepage
 
 
+## 3.3 Job Search
 
-_**____3.3 Job Search____**_
+- The system must provide a primary search input field for “Search for a job” (keywords, job title, skill (ex:Excel), location, company, workmode)
+- Users can search using keywords
+- The system must provide a “Search” action button that triggers the query using the entered fields
+- After submitting the search form, the system must display a list of relevant job results
+- The X from the search field must work properly and delete the search items
 
-1. The system must provide a primary search input field for “Search for a job” (keywords, job title, skill (ex:Excel), location, company, workmode).
-2. Users can search using keywords
-3.The system must provide a “Search” action button that triggers the query using the entered fields.
-4. After submitting the search form, the system must display a list of relevant job results 
-5. The X from the search field must work properly and delete the search items. 
+## 3.4 Filtering
 
-_**_3.4 Filtering_**_
+Filtering options include:
+- Filter by location
+- Filter by company
+- Filter by job type (remote, full-time, etc.)
+- Optional filter by workmode
 
-1. Filtering options include:
-Filter by location
-Filter by company
-Filter by job type (remote, full-time, etc.)
-Optional filter by workmode
-
-**_**3.5 JOBS RESULTS DISPLAY **_**
+## 3.5 Jobs results display
 
 Job results shall display:
-- job title
-- company name
-- job location
+- Job title
+- Company name
+- Job location
 - job tags
 - link to apply
 
 Clicking the company name may redirect to the company page.
 
- **_**3.6 Footer**_**
+## 3.6 Footer
 
 The system shall display a footer including:
 
@@ -349,215 +346,222 @@ The system shall display a footer including:
 © Current Year – All rights reserved
 ASOCIAȚIA OPORTUNITĂȚI ȘI CARIERE
 
-_**3.7 Automatic Aggregation**_
+## 3.7 Automatic Aggregation
 
-The system: retrieves jobs from external sources (scraping/API), , updates data daily
+The system: 
+- Retrieves jobs from external sources (scraping/API)
+- Updates data daily
 
-_**3.8  API Integration**_
+## 3.8  API Integration
 
--Create, update, delete job listings
+- Create, update, delete job listings
 - Secure access via API key
 
-_**3.9 Data Collection**_
+## 3.9 Data Collection
 
 - automated scraping of job listings
 - data normalization and validation
 - there are no: user accounts and  login/register functionality : ➡️ the platform does not collect personal data
 
 
-## **4. Non-Functional Requirements**  
+# 4. Non-Functional Requirements 
 
-**4.0  UX and accessibility**
+## 4.0  UX and accessibility
 
-- provide ARIA labels for accessibility
-- allow users to perform a job search with minimal interaction
-implement responsive design
-follow the design defined in the Figma document
+- Provide ARIA labels for accessibility
+- Allow users to perform a job search with minimal interaction
+- Follow the design defined in the Figma document
 
 
-_**4.1 Performance**_
+## 4.1 Performance
 
 - Fast search response (<2 seconds)
 
 
-_**4.2 Availability**_
+## 4.2 Availability
 The platform must:
-- be available 24/7
-- support daily automated updates
-- provide a fallback page during outages
+- Be available 24/7
+- Support daily automated updates
+- Provide a fallback page during outages
 
-_**4.3 Security**_
+## 4.3 Security
 
-- avoid storing personal data → reduced GDPR risk
-- secure the API : API authentication via API keys
-- enforce HTTPS communication
+- Avoid storing personal data → reduced GDPR risk
+- Secure the API : API authentication via API keys
+- Enforce HTTPS communication
 
 
-_**4.4 Scalability**_
+## 4.4 Scalability
 
-- easy addition of new sources (scrapers)
-- indexing job listings from hundreds of companies
-- support increasing data and traffic
+- Easy addition of new sources (scrapers)
+- Indexing job listings from hundreds of companies
+- Support increasing data and traffic
 
-_**4.5 Usability**_
+## 4.5 Usability
 
-- simple and intuitive UI
-- allow access without user accounts
-- allow instant job search access
+- Simple and intuitive UI
+- Allow access without user accounts
+- Allow instant job search access
 
-_**4.6 Compatibility_**
-- responsive design
+## 4.6 Compatibility
+- Responsive design
 - Works on modern browsers
+- Work on different OS
+- Works on different devices (desktop, laptop, tablet, phone)
 
-## **5. Technical Requirements**
 
-_**5.1 Backend**_
+# 5. System Features
+## 5.1 Job Search
+**Description**
 
-Language: PHP
-REST API
-Integration with SOLR
-
-_**5.2 Frontend**_
-
-ReactJS
-API consumption
-
-_**5.3 Data Layer**_
-
-Apache SOLR (indexing and search)
-
-## **6. 0. System Features
-6.1 Job Search
-Description
 Allows users to search for job listings using keywords.
 
-Actors
+**Actors**
+
 User
-Preconditions
-System is online
-Job index is available
-Main Flow
-User enters a keyword
-Request is sent to backend
-Backend queries search engine
-Results are displayed
-Postconditions
-Relevant jobs are shown
-Functional Requirements
-FR-1: The system shall allow text-based search queries
-FR-2: The system shall return relevant results
-FR-3: The system may support partial matching
-6.2 Filtering
-Description
+
+**Preconditions**
+- System is online
+- Job index is available
+
+**Main Flow**
+- User enters a keyword
+- Request is sent to backend
+- Backend queries search engine
+- Results are displayed
+
+**Postconditions**
+
+Relevant jobs are shown.
+
+**Functional Requirements**
+
+FR-1: The system shall allow text-based search queries.
+FR-2: The system shall return relevant results.
+FR-3: The system may support partial matching.
+
+## 5.2 Filtering
+**Description**
+
 Allows users to refine search results.
 
-Actors
+**Actors**
+
 User
-Main Flow
-User selects filters
-System applies filters
-Results update dynamically
-Functional Requirements
+
+**Main Flow**
+- User selects filters
+- System applies filters
+- Results update dynamically
+
+**- Functional Requirements**
+
 FR-4: Filter by location
 FR-5: Filter by company
 FR-6: Filter by job type (optional)
-6.3 Job Listing
-Description
+
+## 5.3 Job Listing
+**Description**
+
 Displays job results.
 
-Actors
+**Actors**
+
 User
-Functional Requirements
-FR-7: Display job title, company, location, link
+
+**Functional Requirements**
+
+FR-7: Display job title, company, location, and application link
 FR-8: Support pagination or infinite scroll
-6.4 Job Redirect
-Description
+
+## 5.4 Job Redirect
+**Description**
+
 Redirects users to original job postings.
 
-Main Flow
-User clicks job
-System redirects externally
-Functional Requirements
+**Functional Requirements**
+
 FR-9: Redirect to original URL
 FR-10: Ensure fast and secure redirection
-6.5 Data Aggregation
-Description
+
+## 5.5 Data Aggregation
+**Description**
+
 Automatically collects job listings.
 
-Actors
+**Actors**
+
 Scraper
 Backend
-Main Flow
-Scraper extracts data
-Data is normalized
-Data is sent to backend
-Data is indexed
-Functional Requirements
+
+**Functional Requirements**
+
 FR-11: Automatic job collection
 FR-12: Duplicate detection
 FR-13: Data validation
-6.6 API Integration
-Description
+
+## 5.6 API Integration
+**Description**
+
 Allows companies to manage job listings.
 
-Actors
-Companies
-Backend API
-Main Flow
-API request sent
-Request validated
-Data stored/updated
-Functional Requirements
+**Functional Requirements**
+
 FR-14: Create jobs
 FR-15: Update jobs
 FR-16: Delete jobs
 FR-17: API key authentication
-6.7 Data Indexing
-Description
+
+## 5.7 Data Indexing
+**Description**
+
 Indexes job listings for fast search.
 
-Actors
-Backend
-Search engine
-Functional Requirements
+**Functional Requirements**
+
 FR-18: Index job listings
 FR-19: Incremental updates
 FR-20: Periodic refresh
-6.8 Error Handling
-Description
-Handles errors and failures.
 
-Functional Requirements
+## 5.8 Error Handling
+**Functional Requirements**
+
 FR-21: User-friendly error messages
 FR-22: Fallback page on downtime
 FR-23: Error logging
-6.9 Performance Optimization
-Description
-Improves system efficiency.
 
-Functional Requirements
+## 5.9 Performance Optimization
+**Functional Requirements**
+
 FR-24: Response time under 2 seconds
 FR-25: Caching frequently used queries
-FR-26: CDN usage **
-- visitors (job seekers)
-- administrators 
-- developers (volunteers)
+FR-26: CDN usage
 
+# 6. System Workflows
+## 6.1 Search Flow
+- User inputs query
+- Frontend sends request
+- Backend queries search engine
+- Results displayed
 
+## 6.2 Data Ingestion Flow
+- Scraper extracts jobs
+- Data sent to backend
+- Data indexed
+- Jobs become searchable
 
-## **7. Acceptance criteria: **
+#  **7. Acceptance criteria:
 - All test cases executed
 - >96% pass rate
 - No critical defects
 
 
-## **8. Limitations**
+# 8. Limitations
 
-Dependency on:
+**Dependency on:**
 
-the structure of external websites (scrapers)
-
-Possible errors if the source websites change.
+- The structure of external websites (scrapers)
+- Possible errors if the source websites change
 
 ## **9. Future Improvements**
 
