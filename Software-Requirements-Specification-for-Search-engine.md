@@ -265,7 +265,7 @@ Job seekers in Romania
 
 ## **3. Functional Requirements**
  
-**Product Functions**
+**3.0 Product Functions**
 
 The system performs the following core operations:
 
@@ -278,7 +278,7 @@ The system performs the following core operations:
 - Data cleansing and standardization
 - Job document indexing
 
-**3.0 . Home page**
+**3.1 . Home page**
 - The system must display a main headline (e.g., “Locul de muncă visat la un click distanță” / “Your dream job at one click away”) on the landing page.
 
 - The system must display the total number of available jobs in Romania (e.g., “Over 12840 jobs in Romania updated daily”).
@@ -290,97 +290,91 @@ The system performs the following core operations:
 
 [ASOCIAȚIA OPORTUNITĂȚI ȘI CARIERE](https://www.oportunitatisicariere.ro/)
 
-_**____3.0 Logo ____**_
+_**____3.2 Logo ____**_
 The system must display a functional logo which on click redirects to the homepage.
 
 
 
-_**____3.1 Job Search____**_
+_**____3.3 Job Search____**_
 
 1. The system must provide a primary search input field for “Search for a job” (keywords, job title, skill (ex:Excel), location, company, workmode).
-2.The system must provide a “Search” action button that triggers the query using the entered fields.
-3. After submitting the search form, the system must display a list of relevant job results 
-4. The X from the search field must work properly and delete the search items. 
+2. Users can search using keywords
+3.The system must provide a “Search” action button that triggers the query using the entered fields.
+4. After submitting the search form, the system must display a list of relevant job results 
+5. The X from the search field must work properly and delete the search items. 
 
-_**_3.2 Result Filtering_**_
+_**_3.4 Filtering_**_
 
 1. Filtering options include:
-city
-job type (remote, full-time, etc.)
-company
-workmode
+Filter by location
+Filter by company
+Filter by job type (remote, full-time, etc.)
+Optional filter by workmode
 
-**_**3.3 JOBS DISPLAY **_**
+**_**3.5 JOBS RESULTS DISPLAY **_**
 
-Displays: job title, company, location, link to apply, job tags
-When the user click on the company name, it redirects to 
+Job results shall display:
+- job title
+- company name
+- job location
+- job tags
+- link to apply
 
-_**3.4 Automatic Aggregation**_
+Clicking the company name may redirect to the company page.
+
+ **_**3.6 Footer**_**
+
+The system shall display a footer including:
+
+**Community links:**
+
+- LinkedIn
+- Discord
+- GitHub
+- Jitsi
+- Dev.to
+
+**Organizational links:**
+
+- Join our cause
+- How you can help
+- About us
+- Mission
+
+**Legal links:**
+
+- Terms of use
+- Privacy policy
+
+**Footer information must include:**
+
+© Current Year – All rights reserved
+ASOCIAȚIA OPORTUNITĂȚI ȘI CARIERE
+
+_**3.7 Automatic Aggregation**_
 
 The system: retrieves jobs from external sources (scraping/API), , updates data daily
 
-_**3.5 Company API Integration**_
+_**3.8  API Integration**_
 
-Companies can:
+-Create, update, delete job listings
+- Secure access via API key
 
-add jobs via API
+_**3.9 Data Collection**_
 
-modify / delete jobs
-
-_**3.6 No User Authentication**_
-
-There are no:
-
-user accounts
-
-login/register functionality : ➡️ the platform does not collect personal data
-
-**FOOTER ** : 
-
-**3.7 Community and external resources**
-The system must display icon links to:
-
-The organization’s LinkedIn page.
-
-The Discord server.
-
-The GitHub repository.
-
-The Jitsi room used by the community.
-
-The Dev.to page listing articles tagged with “peviitor”.
-
-**3.8 Get involved and organization**
-1. The system must display a “Get involved!” section, with at least the following links:
-
-- “Join our cause” (link to oportunitatisicariere.ro/#schedule).
-
-- “How you can help” (link to oportunitatisicariere.ro/#how-contribute).
-
-2. The system must display an “Organization” section, with links to:
-
-- “About us”.
-
-- “Mission”.
-
-**3.9  Legal information**
-- The system must provide a link to “Terms of use”.
-- The system must provide a link to the “Privacy policy”.
-
-** Other info:**
-The current year (e.g., 2026).
-The text “All rights reserved” (equivalent of “Toate drepturile rezervate”).
-The organization name “ASOCIAȚIA OPORTUNITĂȚI ȘI CARIERE” as a link to its website.
+- automated scraping of job listings
+- data normalization and validation
+- there are no: user accounts and  login/register functionality : ➡️ the platform does not collect personal data
 
 
 ## **4. Non-Functional Requirements**  
 
 **4.0  UX and accessibility**
 
-- Search input fields must have appropriate aria-labels (e.g., “Caută un loc de muncă”, “Adaugă o locație”) for screen readers.
-- The interface must be optimized for quick action, allowing users to initiate their first job search with minimal steps (“job at one click away” concept).
-- Responsive design
-- There is a Figma document for the UX/UI of the search engine.
+- provide ARIA labels for accessibility
+- allow users to perform a job search with minimal interaction
+implement responsive design
+follow the design defined in the Figma document
 
 
 _**4.1 Performance**_
@@ -389,31 +383,33 @@ _**4.1 Performance**_
 
 
 _**4.2 Availability**_
-
-- System available 24/7
-
-- Automatic daily updates
-- Fallback page 
+The platform must:
+- be available 24/7
+- support daily automated updates
+- provide a fallback page during outages
 
 _**4.3 Security**_
 
-- No personal data → reduced GDPR risk
+- avoid storing personal data → reduced GDPR risk
+- secure the API : API authentication via API keys
+- enforce HTTPS communication
 
-- API secured with token authentication
 
 _**4.4 Scalability**_
 
-- Easy addition of new sources (scrapers)
-
-- Support for hundreds of companies
-
+- easy addition of new sources (scrapers)
+- indexing job listings from hundreds of companies
 - support increasing data and traffic
 
 _**4.5 Usability**_
 
-- Simple and intuitive UI
+- simple and intuitive UI
+- allow access without user accounts
+- allow instant job search access
 
-- No account required → instant access
+_**4.6 Compatibility_**
+- responsive design
+- Works on modern browsers
 
 ## **5. Technical Requirements**
 
