@@ -38,7 +38,7 @@ The platform aggregates job listings from multiple sources (company websites, AN
 - completely free for candidates and companies
 - no GDPR included
 
-## 1.5 1.4 Intended Audience
+## 1.5 Intended Audience
 
 This document targets the following stakeholders:
 
@@ -229,14 +229,14 @@ DDoS protection
 <p data-start="5748" data-end="5786"><strong data-start="5748" data-end="5785">JSON (JavaScript Object Notation)</strong>.</p>
 <hr data-start="5788" data-end="5791">
 
-## 6. System Workflows
-**6.1 Search Flow**
+## 2.5. System Workflows
+**A. Search Flow**
 - User inputs query
 - Frontend sends request
 - Backend queries search engine
 - Results displayed
 
-**6.2 Data Ingestion Flow**
+**B. Data Ingestion Flow**
 - Scraper extracts jobs
 - Data sent to backend
 - Data indexed
