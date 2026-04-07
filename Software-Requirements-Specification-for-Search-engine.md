@@ -38,30 +38,30 @@ The platform aggregates job listings from multiple sources (company websites, AN
 - completely free for candidates and companies
 - no GDPR included
 
+1.5 1.4 Intended Audience
+
+This document targets the following stakeholders:
+
+Scraper Developers
+
+Responsible for implementing and maintaining job extraction scripts.
+
+Frontend Developers
+
+Responsible for building and maintaining the job search interface.
+
+QA and Performance Engineers
+
+Responsible for testing, validation, and load testing.
+
+System Architects / DevOps
+
+Responsible for infrastructure, deployment pipelines, and system scalability.
+
 ## **2. General System Description**
 
-**2.0 2. Stakeholders**
 
-- Candidate / end user searching for a job
-- Administrator / technical team of peviitor.ro (content and infrastructure management)
-- Volunteers
-
-**Intended Audience and Reading Suggestions**
-This document targets several categories of stakeholders:
-
-- **Scraper Developers**
-Responsible for maintaining data extraction scripts from corporate career portals.
-
-- **Frontend Developers**
-Develop and maintain the web interface for job search functionality.
-
-- Q**A & Performance Engineers**
-Ensure system reliability and validate performance through load testing.
-
-- **System Architects / DevOps**
-Responsible for infrastructure management, deployment pipelines, and database optimization.
-
-_**2.1 System Type**_
+_**2.0 System Type**_
 
 Web application (frontend + backend + search engine)
 The system consists of multiple integrated components : 
@@ -70,7 +70,23 @@ The system consists of multiple integrated components :
 - Search engine (e.g. Apache Solr)
 - Data scrapers
 - CDN (e.g Cloudfare)
+2.1 Product Perspective
 
+The system is a web-based distributed search platform composed of several integrated components:
+
+Frontend web interface
+Backend API
+Search engine
+Data scraping system
+Content Delivery Network (CDN)
+
+The system aggregates job listings from multiple sources such as:
+
+corporate career pages
+ANOFM
+OLX
+BestJobs
+EduJobs
 
 _**2.2 Architecture**_
 
