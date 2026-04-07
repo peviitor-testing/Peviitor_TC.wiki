@@ -91,26 +91,7 @@ EduJobs
 </li>
 </ul>
 <hr data-start="3781" data-end="3784">
-<h2 data-section-id="z9ytva" data-start="3786" data-end="3804">2.2 System Type</h2>
-<p data-start="3806" data-end="3876">The system is a <strong data-start="3822" data-end="3875">web application consisting of multiple subsystems</strong>:</p>
-<ul data-start="3878" data-end="4004">
-<li data-section-id="tlptrw" data-start="3878" data-end="3900">
-Frontend application
-</li>
-<li data-section-id="ymqemh" data-start="3901" data-end="3922">
-Backend API service
-</li>
-<li data-section-id="apx1sf" data-start="3923" data-end="3953">
-Search engine infrastructure
-</li>
-<li data-section-id="1tpk1ek" data-start="3954" data-end="3979">
-Scraping infrastructure
-</li>
-<li data-section-id="z8qud4" data-start="3980" data-end="4004">
-CDN distribution layer
-</li>
-</ul>
-<hr data-start="4006" data-end="4009">
+
 <h2 data-section-id="1gvorne" data-start="4011" data-end="4037">2.3 System Architecture</h2>
 <h3 data-section-id="3x607k" data-start="4039" data-end="4063">Logical Architecture</h3>
 <p data-start="4065" data-end="4119">The system architecture consists of four major layers:</p>
