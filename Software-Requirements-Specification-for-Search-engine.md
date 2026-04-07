@@ -38,25 +38,17 @@ The platform aggregates job listings from multiple sources (company websites, AN
 - completely free for candidates and companies
 - no GDPR included
 
-1.5 1.4 Intended Audience
+**1.5 1.4 Intended Audience**
 
 This document targets the following stakeholders:
 
-Scraper Developers
+-Scraper Developers -Responsible for implementing and maintaining job extraction scripts.
 
-Responsible for implementing and maintaining job extraction scripts.
+-Frontend Developers - Responsible for building and maintaining the job search interface.
 
-Frontend Developers
+-QA and Performance Engineers - Responsible for testing, validation, and load testing.
 
-Responsible for building and maintaining the job search interface.
-
-QA and Performance Engineers
-
-Responsible for testing, validation, and load testing.
-
-System Architects / DevOps
-
-Responsible for infrastructure, deployment pipelines, and system scalability.
+System Architects / DevOps - Responsible for infrastructure, deployment pipelines, and system scalability.
 
 ## **2. General System Description**
 
