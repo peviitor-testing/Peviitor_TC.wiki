@@ -550,7 +550,7 @@ FR-26: CDN usage
 - Data indexed
 - Jobs become searchable
 
-#  **7. Acceptance criteria:
+# 7. Acceptance criteria:
 - All test cases executed
 - >96% pass rate
 - No critical defects
