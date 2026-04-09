@@ -19,7 +19,7 @@ The Peviitor ecosystem is a distributed data aggregation and search platform des
 
 ## 1.3 Definitions, Acronyms, and Abbreviations
 
-- **API (Application Programming Interface):** In the context of Peviitor, this refers to the custom PHP-based wrapper that serves as the bridge between the Apache Solr index, the scrapers (for ingestion), and the frontend UI (for queries)
+- **BFF API (Application Programming Interface):** In the context of Peviitor, this refers to the custom PHP-based wrapper that serves as the bridge between the Apache Solr index, the scrapers (for ingestion), and the frontend UI (for queries)
 - **Apache Solr:** The core enterprise-search platform handling the indexing, storage, and retrieval of all job documents
 - **CDN (Content Delivery Network):** Infrastructure provided by Cloudflare used to securely and rapidly deliver the frontend UI assets over HTTPS
 - **CI/CD (Continuous Integration / Continuous Deployment):** Represented primarily by GitHub Actions, which utilizes custom YML files on free Linux machines to automate the execution of web scrapers
