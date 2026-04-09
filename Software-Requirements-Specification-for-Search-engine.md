@@ -20,12 +20,17 @@ The Peviitor ecosystem is a distributed data aggregation and search platform des
 ## 1.3 Definitions, Acronyms, and Abbreviations
 
 - **BFF API (Application Programming Interface):** In the context of Peviitor, this refers to the custom PHP-based wrapper that serves as the bridge between the Apache Solr index, the scrapers (for ingestion), and the frontend UI (for queries)
-- **Apache Solr:** The core enterprise-search platform handling the indexing, storage, and retrieval of all job documents
-- **CDN (Content Delivery Network):** Infrastructure provided by Cloudflare used to securely and rapidly deliver the frontend UI assets over HTTPS
+- **Apache Solr:** The core enterprise-search platform handling the indexing, storage, and retrieval of all job documents. It was defined based on peviitor_core project: job model and company model, maps to job core and company core. 
+- **CDN (Content Delivery Network):** Infrastructure provided by Cloudflare used to securely and rapidly deliver the frontend UI assets over HTTPS. 
 - **CI/CD (Continuous Integration / Continuous Deployment):** Represented primarily by GitHub Actions, which utilizes custom YML files on free Linux machines to automate the execution of web scrapers
-- **JMeter (Apache JMeter):** An open-source application repurposed within the Peviitor ecosystem to both write/execute automated web scrapers and conduct performance/load testing on the system's infrastructure
 - **Scraper :** A technology-agnostic script designed to navigate a specific corporate career website, extract job listing data, format it, and push it to the Peviitor API
+- **AI Scraper** technology-agnostic prompt automated in Github Actions powered by Opencode and Big Pickle.This became universal scraper for any company, available at : [peviitor_opencode_AI_scrapers](https://github.com/peviitor-ro/peviitor_opencode_AI_scrapers)
 - **UI:** User Interface; specifically, the web-based search engine interface built with JavaScript, HTML5, and CSS3
+- **Mobile Android App** : a native React application for Android that runs on mobile device. 
+- **Apache Solr server** is powered by raspberry pi 5 and PHP server and Apache Web Server is powered by raspberry pi 4. On raspberry pi 4 we have Nginx Proxy Manager which delivers SSL / secured connection / secured outside connection for both : https://solr.peviitor.ro and https://api.peviitor.ro . SSL are provided by Let's encrypt.
+- **Joblio.ro** - a subproject that validates scraper output and help peviitor.ro to get latest open positions using web scrapers. 
+- **Validator** : available at Admin.peviitor.ro based on your e-mail previously approved by the team. This validates the jobs from Joblio.
+- **Automatic jobs importer**: runs automatically in Github Actions available at https://github.com/sebiboga/peviitor-joblio-scraper.
 
 ## 1.4 General Description
 The platform aggregates job listings from multiple sources (company websites, ANOFM, Olx, Bestjobs, Edujobs) and makes them available to users in a single place.
