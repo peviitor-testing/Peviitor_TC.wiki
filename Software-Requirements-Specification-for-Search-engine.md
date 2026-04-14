@@ -95,47 +95,47 @@ The system is a web-based distributed search platform composed of several integr
 - OLX
 - BestJobs
 - EduJobs
-## 2.3 System Architecture
+## 2.2 System Architecture
 **Logical Architecture**
 The system architecture consists of four major layers:
 
-1. Extraction Layer
+**1. Extraction Layer**
 Automated scrapers responsible for retrieving job data.
 
 Technologies used:
 
-Python
-JMeter
-C#
-Scrapers are triggered through GitHub Actions CI/CD workflows.
+-Python
+-JMeter
+-C#
+-Scrapers are triggered through GitHub Actions CI/CD workflows.
 
-2. Gateway and Processing Layer (Central API)
+**2. Gateway and Processing Layer (Central API)**
 A PHP-based REST API responsible for:
 
-validating incoming data
-cleansing job data
-managing job documents
-providing query endpoints for the frontend
-The API acts as a middleware between scrapers, Apache Solr, and the frontend UI.
+-validating incoming data
+-cleansing job data
+-managing job documents
+-providing query endpoints for the frontend
+-The API acts as a middleware between scrapers, Apache Solr, and the frontend UI.
 
-Supported API operations:
+**Supported API operations:**
 
 Method | Description -- | -- GET | Retrieve job listings POST | Insert new job data PUT | Update job documents DELETE | Remove outdated job entries
 All modification requests require API key authentication.
 
-3. Storage and Retrieval Layer
+**3. Storage and Retrieval Layer**
 The Apache Solr search engine maintains the production index of job listings.
 
-Responsibilities include:
+**Responsibilities include:**
 
 indexing job documents
 handling search queries
 ranking results
 managing incremental updates
-4. Presentation Layer
+**4. Presentation Layer**
 The Peviitor web interface allows users to search for job listings.
 
-Technologies:
+**Technologies:**
 
 ReactJS
 HTML5
@@ -143,7 +143,7 @@ CSS3
 JavaScript
 The frontend is delivered through Cloudflare CDN and secured with HTTPS.
 
-2.4 Communication Interfaces
+## 2.3 Communication Interfaces
 HTTPS/TLS
 All communications between:
 
@@ -163,32 +163,32 @@ All communication between system components must use:
 
 JSON (JavaScript Object Notation).
 
-2.5. System Workflows
-A. Search Flow
+## 2.4. System Workflows
+**A. Search Flow**
 
-User inputs query
-Frontend sends request
-Backend queries search engine
-Results displayed
-B. Data Ingestion Flow
+-User inputs query
+-Frontend sends request
+-Backend queries search engine
+-Results displayed
+**B. Data Ingestion Flow**
 
-Scraper extracts jobs
-Data sent to backend
-Data indexed
-Jobs become searchable
-2.6 Stakeholders
+-Scraper extracts jobs
+-Data sent to backend
+-Data indexed
+-Jobs become searchable
+## 2.5 Stakeholders
 The system stakeholders include:
 
-Job seekers (end users)
-Platform administrators
-Volunteer developers
-Partner companies
-2.6 Target Users
+-Job seekers (end users)
+-Platform administrators
+-Volunteer developers
+-Partner companies
+## 2.6 Target Users
 Primary user groups include:
 
-Students
-Graduates
-Job seekers in Romania
+-Students
+-Graduates
+-Job seekers in Romania
 
 
 # 3. Functional Requirements
