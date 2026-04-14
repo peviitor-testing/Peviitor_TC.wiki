@@ -131,6 +131,7 @@ backend API
 must use HTTPS encryption.
 
 CDN Distribution
+
 The frontend must be distributed through Cloudflare CDN for:
 
 global performance
