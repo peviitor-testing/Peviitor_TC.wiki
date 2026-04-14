@@ -55,29 +55,7 @@ This document targets the following stakeholders:
 
 System Architects / DevOps - Responsible for infrastructure, deployment pipelines, and system scalability.
 
-<html>
-<body>
-1.4 General Description
-The platform aggregates job listings from multiple sources (company websites, ANOFM, Olx, Bestjobs, Edujobs) and makes them available to users in a single place.
 
-Main purpose:
-
-simplifying the job search process
-centralizing job offers
-Enable job search by keywords and location
-Provide an overview of the total number of available jobs in Romania, updated daily
-completely free for candidates and companies
-no GDPR included
-1.5 Intended Audience
-This document targets the following stakeholders:
-
--Scraper Developers -Responsible for implementing and maintaining job extraction scripts.
-
--Frontend Developers - Responsible for building and maintaining the job search interface.
-
--QA and Performance Engineers - Responsible for testing, validation, and load testing.
-
-System Architects / DevOps - Responsible for infrastructure, deployment pipelines, and system scalability.
 
 # 2. Overall Description
 ## 2.1 Product Perspective
