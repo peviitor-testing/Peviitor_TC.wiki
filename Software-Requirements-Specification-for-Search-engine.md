@@ -66,6 +66,7 @@ The system is a web-based distributed search platform composed of several integr
 - Search engine
 - Data scraping system
 - Content Delivery Network (CDN)
+
 The system aggregates job listings from multiple sources such as:
 
 - corporate career pages
