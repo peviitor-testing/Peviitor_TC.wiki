@@ -57,210 +57,138 @@ System Architects / DevOps - Responsible for infrastructure, deployment pipeline
 
 <html>
 <body>
-<!--StartFragment--><h1 data-section-id="869wdv" data-start="3385" data-end="3409">2. Overall Description</h1>
-<h2 data-section-id="171amzz" data-start="3411" data-end="3437">2.1 Product Perspective</h2>
-<p data-start="3439" data-end="3539">The system is a <strong data-start="3455" data-end="3496">web-based distributed search platform</strong> composed of several integrated components:</p>
-<ul data-start="3541" data-end="3651">
-<li data-section-id="ftll8z" data-start="3541" data-end="3565">
-Frontend web interface
-</li>
-<li data-section-id="14xjaqc" data-start="3566" data-end="3579">
-Backend API
-</li>
-<li data-section-id="1fihxc8" data-start="3580" data-end="3595">
-Search engine
-</li>
-<li data-section-id="tiq1m6" data-start="3596" data-end="3618">
-Data scraping system
-</li>
-<li data-section-id="136dg7f" data-start="3619" data-end="3651">
-Content Delivery Network (CDN)
-</li>
-</ul>
-<p data-start="3653" data-end="3718">The system aggregates job listings from multiple sources such as:</p>
-<ul data-start="3720" data-end="3779">
-<li data-section-id="8iog6h" data-start="3720" data-end="3744">
-corporate career pages
-</li>
-<li data-section-id="16y140z" data-start="3745" data-end="3752">
-ANOFM
-</li>
-<li data-section-id="1o4aer" data-start="3753" data-end="3758">
-OLX
-</li>
-<li data-section-id="1gvtkbg" data-start="3759" data-end="3769">
-BestJobs
-</li>
-<li data-section-id="1rw2pxk" data-start="3770" data-end="3779">
-EduJobs
-</li>
-</ul>
-<hr data-start="3781" data-end="3784">
+1.4 General Description
+The platform aggregates job listings from multiple sources (company websites, ANOFM, Olx, Bestjobs, Edujobs) and makes them available to users in a single place.
 
-<h2 data-section-id="1gvorne" data-start="4011" data-end="4037">2.3 System Architecture</h2>
-<h3 data-section-id="3x607k" data-start="4039" data-end="4063">Logical Architecture</h3>
-<p data-start="4065" data-end="4119">The system architecture consists of four major layers:</p>
-<h4 data-start="4121" data-end="4145">1. Extraction Layer</h4>
-<p data-start="4146" data-end="4201">Automated scrapers responsible for retrieving job data.</p>
-<p data-start="4203" data-end="4221">Technologies used:</p>
-<ul data-start="4223" data-end="4245">
-<li data-section-id="2q6buk" data-start="4223" data-end="4231">
+Main purpose:
+
+simplifying the job search process
+centralizing job offers
+Enable job search by keywords and location
+Provide an overview of the total number of available jobs in Romania, updated daily
+completely free for candidates and companies
+no GDPR included
+1.5 Intended Audience
+This document targets the following stakeholders:
+
+-Scraper Developers -Responsible for implementing and maintaining job extraction scripts.
+
+-Frontend Developers - Responsible for building and maintaining the job search interface.
+
+-QA and Performance Engineers - Responsible for testing, validation, and load testing.
+
+System Architects / DevOps - Responsible for infrastructure, deployment pipelines, and system scalability.
+
+# 2. Overall Description
+## 2.1 Product Perspective
+The system is a web-based distributed search platform composed of several integrated components:
+
+- Frontend web interface
+- Backend API
+- Search engine
+- Data scraping system
+- Content Delivery Network (CDN)
+- The system aggregates job listings from multiple sources such as:
+
+- corporate career pages
+- ANOFM
+- OLX
+- BestJobs
+- EduJobs
+## 2.3 System Architecture
+**Logical Architecture**
+The system architecture consists of four major layers:
+
+1. Extraction Layer
+Automated scrapers responsible for retrieving job data.
+
+Technologies used:
+
 Python
-</li>
-<li data-section-id="1rb6bft" data-start="4232" data-end="4240">
 JMeter
-</li>
-<li data-section-id="yhmtt4" data-start="4241" data-end="4245">
 C#
-</li>
-</ul>
-<p data-start="4247" data-end="4313">Scrapers are triggered through <strong data-start="4278" data-end="4312">GitHub Actions CI/CD workflows</strong>.</p>
-<hr data-start="4315" data-end="4318">
-<h4 data-start="4320" data-end="4370">2. Gateway and Processing Layer (Central API)</h4>
-<p data-start="4372" data-end="4413">A <strong data-start="4374" data-end="4396">PHP-based REST API</strong> responsible for:</p>
-<ul data-start="4415" data-end="4532">
-<li data-section-id="y4g0pp" data-start="4415" data-end="4441">
+Scrapers are triggered through GitHub Actions CI/CD workflows.
+
+2. Gateway and Processing Layer (Central API)
+A PHP-based REST API responsible for:
+
 validating incoming data
-</li>
-<li data-section-id="1xlejc9" data-start="4442" data-end="4462">
 cleansing job data
-</li>
-<li data-section-id="1pnqjef" data-start="4463" data-end="4487">
 managing job documents
-</li>
-<li data-section-id="h7y92g" data-start="4488" data-end="4532">
 providing query endpoints for the frontend
-</li>
-</ul>
-<p data-start="4534" data-end="4618">The API acts as a <strong data-start="4552" data-end="4617">middleware between scrapers, Apache Solr, and the frontend UI</strong>.</p>
-<p data-start="4620" data-end="4645">Supported API operations:</p>
-<div class="TyagGW_tableContainer"><div tabindex="-1" class="group TyagGW_tableWrapper flex flex-col-reverse w-fit">
-Method | Description
--- | --
-GET | Retrieve job listings
-POST | Insert new job data
-PUT | Update job documents
-DELETE | Remove outdated job entries
+The API acts as a middleware between scrapers, Apache Solr, and the frontend UI.
 
-</div></div>
-<p data-start="4831" data-end="4892">All modification requests require <strong data-start="4865" data-end="4891">API key authentication</strong>.</p>
-<hr data-start="4894" data-end="4897">
-<h4 data-start="4899" data-end="4934">3. Storage and Retrieval Layer</h4>
-<p data-start="4936" data-end="5017">The <strong data-start="4940" data-end="4969">Apache Solr search engine</strong> maintains the production index of job listings.</p>
-<p data-start="5019" data-end="5044">Responsibilities include:</p>
-<ul data-start="5046" data-end="5145">
-<li data-section-id="ly3ci5" data-start="5046" data-end="5070">
+Supported API operations:
+
+Method | Description -- | -- GET | Retrieve job listings POST | Insert new job data PUT | Update job documents DELETE | Remove outdated job entries
+All modification requests require API key authentication.
+
+3. Storage and Retrieval Layer
+The Apache Solr search engine maintains the production index of job listings.
+
+Responsibilities include:
+
 indexing job documents
-</li>
-<li data-section-id="ggxef9" data-start="5071" data-end="5096">
 handling search queries
-</li>
-<li data-section-id="ofsi4k" data-start="5097" data-end="5114">
 ranking results
-</li>
-<li data-section-id="1cm886a" data-start="5115" data-end="5145">
 managing incremental updates
-</li>
-</ul>
-<hr data-start="5147" data-end="5150">
-<h4 data-start="5152" data-end="5178">4. Presentation Layer</h4>
-<p data-start="5180" data-end="5251">The <strong data-start="5184" data-end="5210">Peviitor web interface</strong> allows users to search for job listings.</p>
-<p data-start="5253" data-end="5266">Technologies:</p>
-<ul data-start="5268" data-end="5305">
-<li data-section-id="ka8c4w" data-start="5268" data-end="5277">
+4. Presentation Layer
+The Peviitor web interface allows users to search for job listings.
+
+Technologies:
+
 ReactJS
-</li>
-<li data-section-id="16pevk0" data-start="5278" data-end="5285">
 HTML5
-</li>
-<li data-section-id="1j40wpk" data-start="5286" data-end="5292">
 CSS3
-</li>
-<li data-section-id="1oinkpn" data-start="5293" data-end="5305">
 JavaScript
-</li>
-</ul>
-<p data-start="5307" data-end="5383">The frontend is delivered through <strong data-start="5341" data-end="5359">Cloudflare CDN</strong> and secured with HTTPS.</p>
-<hr data-start="5385" data-end="5388">
-<h2 data-section-id="1amwvtn" data-start="5390" data-end="5421">2.4 Communication Interfaces</h2>
-<h3 data-section-id="1e5w6a1" data-start="5423" data-end="5436">HTTPS/TLS</h3>
-<p data-start="5437" data-end="5464">All communications between:</p>
-<ul data-start="5466" data-end="5506">
-<li data-section-id="su257q" data-start="5466" data-end="5481">
+The frontend is delivered through Cloudflare CDN and secured with HTTPS.
+
+2.4 Communication Interfaces
+HTTPS/TLS
+All communications between:
+
 user browsers
-</li>
-<li data-section-id="1af5s2n" data-start="5482" data-end="5492">
 scrapers
-</li>
-<li data-section-id="cu4fqs" data-start="5493" data-end="5506">
 backend API
-</li>
-</ul>
-<p data-start="5508" data-end="5538">must use <strong data-start="5517" data-end="5537">HTTPS encryption</strong>.</p>
-<h3 data-section-id="1dlnnqt" data-start="5540" data-end="5560">CDN Distribution</h3>
-<p data-start="5561" data-end="5625">The frontend must be distributed through <strong data-start="5602" data-end="5620">Cloudflare CDN</strong> for:</p>
-<ul data-start="5627" data-end="5675">
-<li data-section-id="1k37pa3" data-start="5627" data-end="5647">
+must use HTTPS encryption.
+
+CDN Distribution
+The frontend must be distributed through Cloudflare CDN for:
+
 global performance
-</li>
-<li data-section-id="88g201" data-start="5648" data-end="5657">
 caching
-</li>
-<li data-section-id="568ojb" data-start="5658" data-end="5675">
 DDoS protection
-</li>
-</ul>
-<h3 data-section-id="1qvh385" data-start="5677" data-end="5692">Data Format</h3>
-<p data-start="5693" data-end="5746">All communication between system components must use:</p>
-<p data-start="5748" data-end="5786"><strong data-start="5748" data-end="5785">JSON (JavaScript Object Notation)</strong>.</p>
-<hr data-start="5788" data-end="5791">
+Data Format
+All communication between system components must use:
 
-## 2.5. System Workflows
-**A. Search Flow**
-- User inputs query
-- Frontend sends request
-- Backend queries search engine
-- Results displayed
+JSON (JavaScript Object Notation).
 
-**B. Data Ingestion Flow**
-- Scraper extracts jobs
-- Data sent to backend
-- Data indexed
-- Jobs become searchable
+2.5. System Workflows
+A. Search Flow
 
-<h2 data-section-id="t2jt2n" data-start="5793" data-end="5812">2.6 Stakeholders</h2>
-<p data-start="5814" data-end="5846">The system stakeholders include:</p>
-<ul data-start="5848" data-end="5942">
-<li data-section-id="1oyacf3" data-start="5848" data-end="5873">
+User inputs query
+Frontend sends request
+Backend queries search engine
+Results displayed
+B. Data Ingestion Flow
+
+Scraper extracts jobs
+Data sent to backend
+Data indexed
+Jobs become searchable
+2.6 Stakeholders
+The system stakeholders include:
+
 Job seekers (end users)
-</li>
-<li data-section-id="1303grj" data-start="5874" data-end="5899">
 Platform administrators
-</li>
-<li data-section-id="mv81np" data-start="5900" data-end="5922">
 Volunteer developers
-</li>
-<li data-section-id="pcuzmv" data-start="5923" data-end="5942">
 Partner companies
-</li>
-</ul>
-<hr data-start="5944" data-end="5947">
-<h2 data-section-id="qjkh30" data-start="5949" data-end="5968">2.6 Target Users</h2>
-<p data-start="5970" data-end="5998">Primary user groups include:</p>
-<ul data-start="6000" data-end="6047">
-<li data-section-id="1bd52uq" data-start="6000" data-end="6010">
+2.6 Target Users
+Primary user groups include:
+
 Students
-</li>
-<li data-section-id="nlp73i" data-start="6011" data-end="6022">
 Graduates
-</li>
-<li data-section-id="ubw3kz" data-start="6023" data-end="6047">
 Job seekers in Romania
-</li>
-</ul>
-<!--EndFragment-->
-</body>
-</html>
 
 
 # 3. Functional Requirements
