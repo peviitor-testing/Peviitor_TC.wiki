@@ -32,18 +32,7 @@ The Peviitor ecosystem is a distributed data aggregation and search platform des
 - **Validator** : available at Admin.peviitor.ro based on your e-mail previously approved by the team. This validates the jobs from Joblio.
 - **Automatic jobs importer**: runs automatically in Github Actions available at https://github.com/sebiboga/peviitor-joblio-scraper.
 
-## 1.4 General Description
-The platform aggregates job listings from multiple sources (company websites, ANOFM, Olx, Bestjobs, Edujobs) and makes them available to users in a single place.
-
-**Main purpose:**
-- simplifying the job search process
-- centralizing job offers
-- Enable job search by keywords and location
-- Provide an overview of the total number of available jobs in Romania, updated daily
-- completely free for candidates and companies
-- no GDPR included
-
-## 1.5 Intended Audience
+## 1.4 Intended Audience
 
 This document targets the following stakeholders:
 
@@ -59,6 +48,16 @@ System Architects / DevOps - Responsible for infrastructure, deployment pipeline
 
 # 2. Overall Description
 ## 2.1 Product Perspective
+The platform aggregates job listings from multiple sources (company websites, ANOFM, Olx, Bestjobs, Edujobs) and makes them available to users in a single place.
+
+**Main purpose:**
+- simplifying the job search process
+- centralizing job offers
+- Enable job search by keywords and location
+- Provide an overview of the total number of available jobs in Romania, updated daily
+- completely free for candidates and companies
+- no GDPR included
+
 The system is a web-based distributed search platform composed of several integrated components:
 
 - Frontend web interface
@@ -67,13 +66,6 @@ The system is a web-based distributed search platform composed of several integr
 - Data scraping system
 - Content Delivery Network (CDN)
 
-The system aggregates job listings from multiple sources such as:
-
-- corporate career pages
-- ANOFM
-- OLX
-- BestJobs
-- EduJobs
 ## 2.2 System Architecture
 **Logical Architecture**
 The system architecture consists of four major layers:
