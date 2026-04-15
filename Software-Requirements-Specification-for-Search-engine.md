@@ -42,13 +42,14 @@ This document targets the following stakeholders:
 
 -QA and Performance Engineers - Responsible for testing, validation, and load testing.
 
-System Architects / DevOps - Responsible for infrastructure, deployment pipelines, and system scalability.
+-System Architects / DevOps - Responsible for infrastructure, deployment pipelines, and system scalability.
+- Back-end developers - Responsible for BFF. 
 
 
 
 # 2. Overall Description
 ## 2.1 Product Perspective
-The platform aggregates job listings from multiple sources (company websites, ANOFM, Olx, Bestjobs, Edujobs) and makes them available to users in a single place.
+This product aggregates all jobs from Romania and makes them available to users in a single place.
 
 **Main purpose:**
 - simplifying the job search process
@@ -57,54 +58,47 @@ The platform aggregates job listings from multiple sources (company websites, AN
 - Provide an overview of the total number of available jobs in Romania, updated daily
 - completely free for candidates and companies
 - no GDPR included
+- the process of the jobs aggregation is automated
 
-The system is a web-based distributed search platform composed of several integrated components:
-
-- Frontend web interface
-- Backend API
-- Search engine
-- Data scraping system
-- Content Delivery Network (CDN)
 
 ## 2.2 System Architecture
 **Logical Architecture**
-The system architecture consists of four major layers:
+The system architecture consists of five major layers:
 
-**1. Extraction Layer**
-Automated scrapers responsible for retrieving job data.
+**1. Data Layer**
+Datele sunt extrase de pe siteurile companiilor. 
+Datele sunt extrase de pe siteul ANOFM. 
+Datele sunt extrase de pe portaluri care agregheaza mai multe anunturi de locuri de munca.
 
-Technologies used:
+Datele sunt extrase de catre programe automate pe care le numim web scrapere. 
+Scraperele sunt programre de tip ETL = extract-transofrm-load. 
+Scraperele sunt scrise in diferite tehnologii.
+Avem un scraper universal care extrage partial datele de la o companie, implementat cu AI: Opencode si Big Pickle.
+Datele sunt tinute in Apache SOLR.
 
--Python
--JMeter
--C#
--Scrapers are triggered through GitHub Actions CI/CD workflows.
 
-**2. Gateway and Processing Layer (Central API)**
-A PHP-based REST API responsible for:
+**2.Automation layer**
+Webscraperele sunt pornite automat prin CI/CD workflows folosind Github Actions. 
 
--validating incoming data
--cleansing job data
--managing job documents
--providing query endpoints for the frontend
--The API acts as a middleware between scrapers, Apache Solr, and the frontend UI.
+**3.Application Layer. **
+Apache SOLR este livrat prin Docker. (always latest version available)
 
-**Supported API operations:**
+**4. BFF Layer (Central API)**
+The role is to prepare the data from Apache SOLR for Frontend. 
+Second role is to insert data from scrapers to Apache SOLR (open an interface for scrapers).
+Secured layer.
+A PHP-based REST API :
+- have multiple endpoints
+nb: requirements for API are described on github repository _**peviitor-ro/api**_
 
-Method | Description -- | -- GET | Retrieve job listings POST | Insert new job data PUT | Update job documents DELETE | Remove outdated job entries
-All modification requests require API key authentication.
 
-**3. Storage and Retrieval Layer**
-The Apache Solr search engine maintains the production index of job listings.
+**5. Presentation Layer(UI)**
+We have 2 major presentation layers:
+-web
+-mobile app
 
-**Responsibilities include:**
-
-indexing job documents
-handling search queries
-ranking results
-managing incremental updates
-**4. Presentation Layer**
-The Peviitor web interface allows users to search for job listings.
+_Web_ - requirements for frontend web interface are described on Github repository _**" peviitor-ro/search-engine"**_
+_Mobile_ - !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
 **Technologies:**
 
